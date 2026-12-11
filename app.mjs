@@ -1,4 +1,4 @@
-import { filterMethods, filterDatasets, sortRows, csvText } from "./table-tools.mjs";
+import { filterMethods, filterDatasets, sortRows, csvText, mechanismCodes } from "./table-tools.mjs";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, value, className) => {
@@ -35,7 +35,13 @@ const typeName = {
   I: ["View-indexed", "#2f6f96"], II: ["Spatial query", "#a3543c"],
   III: ["Regular grid", "#527087"], IV: ["Irregular set", "#756047"],
 };
-const tag = (code) => el("span", code + " · " + typeName[code][0], "kind tone-" + code.toLowerCase());
+const mechanismTags = (value) => {
+  const group = el("span", null, "mechanism-tags");
+  group.append(...mechanismCodes(value).map(code =>
+    el("span", code + " · " + typeName[code][0], "kind tone-" + code.toLowerCase())
+  ));
+  return group;
+};
 const citeLink = (number) => {
   const node = el("a", "[" + number + "]", "cite-marker");
   node.href = "references.html#ref-" + number;
@@ -76,7 +82,7 @@ function methodsIndex(data) {
     const row = el("tr");
     cell(row, r.name).append(citeLink(r.reference_number),
       el("span", [r.venue, r.year].filter(Boolean).join(" · "), "cell-secondary"));
-    cell(row, tag(r.mechanism));
+    cell(row, mechanismTags(r.mechanism));
     cell(row, r.settings.join(" / "));
     const links = cell(row);
     if (r.paper) links.append(link(r.paper, "Paper"));
@@ -202,11 +208,31 @@ function makeScatter(canvas, tip) {
       (left+right)/2,h-10);
     for(const p of points) {
       const r = p.row;
-      if(hidden.has(r.mechanism)) continue;
-      const x=xp(p.x), y=yp(p.y);
-      c.beginPath(); c.arc(x,y,5.4,0,2*Math.PI); c.fillStyle=typeName[r.mechanism][1]; c.fill();
-      c.strokeStyle="#fff"; c.stroke();
-      marks.push({x,y,text:r.name+"\n"+METRIC[score][0]+": "+formatValue(r,score)+
+      const active = mechanismCodes(r.mechanism).filter(code => !hidden.has(code));
+      if (!active.length) continue;
+      const x = xp(p.x), y = yp(p.y), radius = 5.4;
+      if (active.length === 1) {
+        c.beginPath();
+        c.arc(x, y, radius, 0, 2 * Math.PI);
+        c.fillStyle = typeName[active[0]][1];
+        c.fill();
+      } else {
+        const angle = 2 * Math.PI / active.length;
+        active.forEach((code, i) => {
+          const start = i * angle - Math.PI / 2;
+          c.beginPath();
+          c.moveTo(x, y);
+          c.arc(x, y, radius, start, start + angle);
+          c.closePath();
+          c.fillStyle = typeName[code][1];
+          c.fill();
+        });
+      }
+      c.beginPath();
+      c.arc(x, y, radius, 0, 2 * Math.PI);
+      c.strokeStyle = "#fff";
+      c.stroke();
+      marks.push({x,y,text:r.name+" ("+r.mechanism+")\n"+METRIC[score][0]+": "+formatValue(r,score)+
         "\n"+METRIC[cost][0]+": "+formatValue(r,cost)});
     }
     const description=METRIC[score][0]+" versus "+METRIC[cost][0]+(log?" on a logarithmic cost axis.":".");
@@ -215,6 +241,13 @@ function makeScatter(canvas, tip) {
       : "Enable a mechanism available in this setup to show its points. Exact values appear below.";
   };
 }
+
+const SETUP_NOTES = {
+  "N6": "ZipSplat uses full capacity (r = 1), retaining one decoding token per input patch without clustering. This measured configuration is view-indexed.",
+  "A3": "The eight windows include four official ScanNet training scans and four validation scans. Depth Anything 3 uses DA3-LARGE-1.1. In the Fast3R run, camera decoding accounts for 52.893 s of the 53.018 s total.",
+  "P-NVS:native_erp": "CylinderSplat combines view-indexed and cylindrical-grid-indexed branches. Generation of its precomputed depth prior is timed separately. Split markers indicate a configuration with more than one mechanism.",
+  "P-G": "Pose AUC is diagnostic for this fixed-motion setting. All ten pairs share zero relative rotation and the same 2 m translation. A constant baseline that returns the reference motion scores 100%. The geometry evaluation uses the reference baseline for scale alignment.",
+};
 
 function resultsExplorer(data) {
   const tabs=[...$("result-tabs").querySelectorAll("button")];
@@ -255,9 +288,8 @@ function resultsExplorer(data) {
       current.length+" configurations",r.samples+" valid samples per configuration",
       r.views+" input views",r.targets?r.targets+" target views":"",
     ].filter(Boolean).join(" · "):"No measurements for this setup.";
-    $("result-note").textContent=setup.value==="P-NVS:native_erp"
-      ? "CylinderSplat uses a precomputed depth prior. Its generation time is measured separately."
-      : "Legend buttons toggle mechanisms on the chart. The table retains all results in this setup.";
+    $("result-note").textContent = SETUP_NOTES[setup.value] ??
+      "The legend filters the chart. The table retains all results in this setup.";
     drawTable(animate); redraw(animate);
   }
   function drawTable(animate=false) {
@@ -279,8 +311,7 @@ function resultsExplorer(data) {
     const body=$("result-rows");
     body.replaceChildren(...ordered.map(r=>{
       const row=el("tr");
-      cell(row,r.name).append(citeLink(r.reference_number),
-        el("span",r.mechanism+" · "+typeName[r.mechanism][0],"cell-secondary"));
+      cell(row, r.name).append(citeLink(r.reference_number), mechanismTags(r.mechanism));
       metrics.forEach(k=>cell(row,formatValue(r,k),"numerical"));
       return row;
     }));

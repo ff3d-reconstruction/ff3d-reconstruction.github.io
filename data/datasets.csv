@@ -13,7 +13,7 @@ HM3D,3D geometry,"1,000 scenes",3D assets (indoor scans),Mesh (textured),https:/
 ETH3D,3D geometry,25 scenes,Images (perspective),Point cloud (laser scan),https://eth3d.ethz.ch/overview
 Tanks and Temples,3D geometry,21 scenes,Video (multiview),Point cloud (laser scan),https://doi.org/10.1145/3072959.3073599
 TerraSky3D,3D geometry,155 scenes,Images (ground/aerial),Point cloud (SfM),https://openaccess.thecvf.com/content/CVPR2026W/3DMV/html/DUrso_TerraSky3D_Multi-View_Reconstructions_of_European_Landmarks_in_4K_CVPRW_2026_paper.html
-Holo360D,3D geometry,75 scenes,ERP (captured),"Mesh (LiDAR), poses",https://eccv.ecva.net/virtual/2026/poster/4047
+Holo360D,3D geometry,75 scenes,ERP (captured),"Mesh (LiDAR), poses",https://doi.org/10.1007/978-3-032-37083-9_38
 Waymo Open Dataset,3D geometry,"1,150 segments","Images (multicamera), LiDAR",Point cloud (LiDAR),https://openaccess.thecvf.com/content_CVPR_2020/html/Sun_Scalability_in_Perception_for_Autonomous_Driving_Waymo_Open_Dataset_CVPR_2020_paper.html
 nuScenes,3D geometry,"1,000 segments","Images (surround), LiDAR",Point cloud (LiDAR),https://openaccess.thecvf.com/content_CVPR_2020/papers/Caesar_nuScenes_A_Multimodal_Dataset_for_Autonomous_Driving_CVPR_2020_paper.pdf
 BlendedMVS,Depth estimation,113 scenes,Images (blended),Depth (rendered),https://github.com/YoYo000/BlendedMVS
