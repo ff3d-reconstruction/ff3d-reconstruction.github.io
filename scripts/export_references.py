@@ -8,9 +8,8 @@ from pathlib import Path
 
 from export_data import citation_numbers, field, safe_link
 
-HEADING = re.compile(r"^\\(section|subsection|subsubsection)\{([^{}]+)\}", re.M)
+HEADING = re.compile(r"^\\(section|subsection|subsubsection)(?:\[[^]\n]+\])?\{([^{}]+)\}", re.M)
 CITE = re.compile(r"\\cite(?:\s*\[[^]]+\])?\s*\{([^{}]+)\}")
-TABLE_CITE = re.compile(r"\\LitRowRef\{[^{}]+\}\{([^{}]+)\}")
 ACCENTS = {'"': "\u0308", "'": "\u0301", "c": "\u0327"}
 
 
@@ -41,7 +40,7 @@ def section_citations(paper, numbered):
                 chapters[str(counters[0])] = plain_latex(hit[2])
             body_end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
             body = text[hit.end():body_end]
-            keys = {key.strip() for match in CITE.findall(body) + TABLE_CITE.findall(body)
+            keys = {key.strip() for match in CITE.findall(body)
                     for key in match.split(",")}
             numbers = {numbered[key] for key in keys if key in numbered}
             for depth in range(rank + 1):

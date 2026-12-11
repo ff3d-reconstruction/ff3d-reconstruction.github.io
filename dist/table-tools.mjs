@@ -17,13 +17,15 @@ function asArray(value) {
   return Array.isArray(value) ? value : value == null ? [] : [value];
 }
 
+export const mechanismCodes = (value) => norm(value).split("+").filter(Boolean);
+
 export function filterMethods(rows, { query = "", mechanism = "" } = {}) {
   const list = Array.isArray(rows) ? rows : [];
   const q = query == null ? "" : String(query).trim();
   const mech = mechanism == null ? "" : String(mechanism).trim();
   return list.filter((row) => {
     if (!row) return false;
-    if (mech && norm(row.mechanism) !== mech) return false;
+    if (mech && !mechanismCodes(row.mechanism).includes(mech)) return false;
     const fields = text(row, "name", "title", "venue", "mechanism", "settings");
     fields.push(norm(row.year));
     return contains(fields, q);

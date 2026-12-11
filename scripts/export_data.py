@@ -1,7 +1,6 @@
 """Build the site datasets from the manuscript and measured result tables."""
 
 import argparse
-import ast
 import csv
 import io
 import json
@@ -11,8 +10,7 @@ from urllib.parse import urlsplit
 
 STUDY = "04_实验/数据清单/5.5_实验结果汇总"
 MANUSCRIPT = "06_稿件/LaTeX"
-PLOT = "05_图表/导出图片/5.5_实测配对图/绘图_质量与效率_4x4.py"
-ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV"}
+ROMAN = {"View": "I", "Query": "II", "Grid": "III", "Set": "IV"}
 SETTING_LABELS = {
     "G:calibrated": "3 views · known cameras",
     "G:rgb_no_pose": "3 views · unknown cameras",
@@ -114,22 +112,36 @@ def reference(bib, key, numbers):
     }
 
 
-def method_classes(root):
-    tree = ast.parse((root / PLOT).read_text(encoding="utf-8-sig"))
-    entry = next(s for s in tree.body if isinstance(s, ast.Assign)
-                 and any(isinstance(v, ast.Name) and v.id == "METHODS_BY_CLASS" for v in s.targets))
-    by_group = ast.literal_eval(entry.value)
-    found = {method: ROMAN[code] for code, methods in by_group.items() for method in methods}
-    found.update(fus3d="III", panovggt="I", any3r="I", freesplat="IV", resplat="IV")
-    return found
+def measured_method_metadata(tex):
+    chapter = tex.split("% BEGIN SECTION 5.5", 1)[1].split("% END SECTION 5.5", 1)[0]
+    metadata = {}
+    rows = 0
+    for line in chapter.splitlines():
+        line = line.strip()
+        if not line.startswith(r"\LitMethod"):
+            continue
+        first = line.split(" & ", 1)[0]
+        pattern = (r"\\LitMethod(?P<pair>Pair)?\{(?P<first>\w+)\}"
+                   r"(?:\{(?P<second>\w+)\})?\{(?P<name>.+?)\}"
+                   r"~?\\cite\{(?P<reference>[^{}]+)\}")
+        entry = re.fullmatch(pattern, first)
+        if entry is None or bool(entry["pair"]) != bool(entry["second"]):
+            raise ValueError(f"Cannot read measured method: {first}")
+        name = re.sub(r"\\textsuperscript\{[^{}]*\}", "", entry["name"])
+        key = key_name(plain(name))
+        mechanism = "+".join(ROMAN[code] for code in (entry["first"], entry["second"]) if code)
+        value = (entry["reference"], mechanism)
+        if metadata.setdefault(key, value) != value:
+            raise ValueError(f"Inconsistent mechanism or reference for {name}")
+        rows += 1
+    return metadata, rows
 
 
 def methods_and_results(root, tex, bib, numbers):
     source = read_csv(root / STUDY / "主表_运行条件与指标.csv")
-    chapter = tex.split("% BEGIN SECTION 5.5", 1)[1].split("% END SECTION 5.5", 1)[0]
-    matches = re.findall(r"^\\LitClass\{lit\w+\}\{(.*?)\}\\LitRowRef\{lit\w+\}\{([^}]+)\}", chapter, re.M)
-    cite = {key_name(label): key for label, key in matches}
-    style = method_classes(root)
+    metadata, rows = measured_method_metadata(tex)
+    if rows != len(source):
+        raise ValueError(f"Expected {len(source)} measured rows in LaTeX, found {rows}")
     display = {
         "pi3": "π³", "vggt-omega": "VGGT-Ω", "da3": "Depth Anything 3",
         "freesplat": "FreeSplat", "transplat": "TranSplat",
@@ -140,13 +152,14 @@ def methods_and_results(root, tex, bib, numbers):
         setting, variant = row["setting"], row["variant"]
         name = display.get(method, row["method_name"])
         group = f"{setting}:{variant}" if setting in ("G", "P-NVS") else setting
+        bib_key, mechanism = metadata[key_name(name)]
         index = methods.setdefault(method, {
             "id": method,
             "name": name,
-            "mechanism": style[method],
+            "mechanism": mechanism,
             "settings": [],
             "source": safe_link(row["author_source"]),
-            **reference(bib, cite[key_name(name)], numbers),
+            **reference(bib, bib_key, numbers),
         })
         dataset = SOURCE_LABELS[setting]
         label = f"{dataset} · {SETTING_LABELS[group]}"
@@ -155,7 +168,7 @@ def methods_and_results(root, tex, bib, numbers):
         if not index["paper"]:
             index["paper"] = index["source"]
         result = {
-            "id": method, "name": name, "mechanism": style[method],
+            "id": method, "name": name, "mechanism": mechanism,
             "dataset": dataset, "group": group, "setup": SETTING_LABELS[group],
             "views": int(row["source_views"]), "targets": int(row["target_views"]),
             "samples": int(row["valid_samples"]),

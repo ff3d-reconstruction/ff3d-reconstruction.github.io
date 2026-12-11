@@ -1,10 +1,12 @@
 """Create the clickable chapter boxes and the companion chapter index."""
 import argparse
+import hashlib
 import html
 import re
 from pathlib import Path
 
 import fitz
+from PIL import Image
 
 SECTION = re.compile(r"\(\s*§\s*(\d+(?:\.\d+){0,2})\s*\)")
 SUMMARIES = {
@@ -22,10 +24,10 @@ SUMMARIES = {
     "3.5": "Describes outputs such as depth, point maps, and primitive attributes, along with their training supervision.",
     "3.6": "Reviews confidence prediction, filtering, and local refinement.",
     "3.7": "Discusses how predictions from multiple views are combined and how long sequences are reconstructed incrementally.",
-    "4": "Covers spatial queries, regular-grid indexing, irregular 3D sets, and combinations of prediction mechanisms.",
+    "4": "Covers three non-view-indexed mechanisms: spatial query-based, regular-grid-indexed, and irregular-set-indexed prediction.",
     "4.1": "Covers conditional fields evaluated at query points or along rays to recover geometry or appearance.",
     "4.2": "Covers predictions associated with cells of a regular grid, including grid fields and grid-anchored primitives.",
-    "4.3": "Covers the construction, generation, and refinement of irregular sets of 3D scene elements.",
+    "4.3": "Covers prediction indexed by irregular sets, including spatial anchors, existing primitives, and feature tokens without preset 3D positions.",
     "4.4": "Explains how a model can use more than one prediction mechanism within a pipeline.",
     "4.4.1": "Describes sequential designs in which an earlier prediction informs a later stage.",
     "4.4.2": "Describes models that produce complementary predictions through multiple branches.",
@@ -34,7 +36,7 @@ SUMMARIES = {
     "5.1": "Introduces datasets and benchmarks by observation type and available reference data.",
     "5.2": "Defines metrics for geometry, depth, pose, image synthesis, and computational cost.",
     "5.3": "Specifies input settings, reference data, alignment, and timing conditions used in the experiments.",
-    "5.4": "Reviews performance reported in the literature under its original benchmark settings.",
+    "5.4": "Reviews published performance under the reported benchmark settings and indexes the methods covered by the published and empirical comparisons.",
     "5.5": "Presents measured comparisons on DTU, RealEstate10K, ScanNet, and Matterport3D.",
     "5.5.1": "Compares three-view surface reconstruction on 15 DTU scans, with camera conditions identified explicitly.",
     "5.5.2": "Compares synthesis quality and cost for two or six input views on RealEstate10K.",
@@ -72,9 +74,6 @@ def anchor(number):
 
 
 def capture_boxes(page):
-    pieces = SECTION.split(page.get_text())
-    headings = {number: re.sub(r"-\s+", "-", " ".join(title.split()))
-                for title, number in zip(pieces[::2], pieces[1::2])}
     rectangles = [shape["rect"] for shape in page.get_drawings()
                   if shape["type"] == "fs" and shape["rect"].height > 85
                   and shape["rect"].width > 120]
@@ -89,7 +88,12 @@ def capture_boxes(page):
             boxes = [rectangle for rectangle in rectangles if rectangle.contains(center)]
             if len(boxes) != 1 or hit[1] in result:
                 raise ValueError("Ambiguous box for section " + hit[1])
-            result[hit[1]] = (headings[hit[1]], boxes[0])
+            box = boxes[0]
+            title = SECTION.sub("", page.get_textbox(box)).replace("\u00ad", "-")
+            title = re.sub(r"-\s+", "-", " ".join(title.split()))
+            if not title:
+                raise ValueError("Missing title in box for section " + hit[1])
+            result[hit[1]] = (title, box)
     if set(result) != set(SUMMARIES):
         raise ValueError("Missing or unrecognized figure sections")
     return dict(sorted(result.items(), key=lambda row: tuple(map(int, row[0].split(".")))))
@@ -161,6 +165,10 @@ def build(dist, site_url):
     with fitz.open(figure) as pdf:
         page = pdf[0]
         records = capture_boxes(page)
+        pixmap = page.get_pixmap(matrix=fitz.Matrix(1800 / page.rect.width, 1800 / page.rect.width), alpha=False)
+        Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples).save(
+            dist / "media/survey-outline.webp", quality=92
+        )
         overlay = "\n".join("            " + a for a in hotspots(records, page.rect))
         for number, (_, rect) in records.items():
             page.insert_link({"kind": fitz.LINK_URI, "from": rect,
@@ -176,6 +184,10 @@ def build(dist, site_url):
     html_text, count = re.subn(pattern, start + "\n" + overlay + "\n            " + end, html_text, flags=re.S)
     if count != 1:
         raise ValueError("Cannot locate the chapter map")
+    for asset in ("survey-outline.webp", "survey-outline-linked.pdf", "tradeoffs.pdf"):
+        version = hashlib.sha256((dist / "media" / asset).read_bytes()).hexdigest()[:8]
+        html_text = re.sub(rf"(media/{re.escape(asset)})(?:\?v=[0-9a-f]+)?",
+                           rf"\g<1>?v={version}", html_text)
     index.write_text(html_text, encoding="utf-8")
     (dist / "chapters.html").write_text(guide(records), encoding="utf-8")
     print(f"Created {len(records)} links for the image and PDF, with matching guide entries.")
