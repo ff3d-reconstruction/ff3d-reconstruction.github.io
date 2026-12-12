@@ -101,23 +101,23 @@
     <section class="wrap section" id="overview" aria-labelledby="overview-title">
       <div class="section-intro">
         <h2 id="overview-title">Prediction mechanisms</h2>
-        <p>View-indexed predictions correspond to locations in a particular input view. Non-view-indexed predictions use spatial queries, regular-grid cells, or irregular-set elements.</p>
+        <p>View-indexed predictions correspond to locations in a specified input or target view. Non-view-indexed predictions use spatial queries, regular-grid cells, or irregular-set elements.</p>
       </div>
       <div class="mechanism-grid" id="taxonomy">
         <a class="mechanism-card tone-i" href="#methods" data-jump="I">
-          <span class="roman">I</span><h3>View-indexed prediction</h3><p>Assign predictions to pixels, patches, or continuous locations in an input view.</p>
+          <span class="roman">I</span><h3>View-indexed prediction</h3><p>Predict at pixels, patches, or continuous image locations in an input or target view.</p>
         </a>
         <div class="taxonomy-group" aria-labelledby="non-view-title">
           <h3 id="non-view-title">Non-view-indexed prediction</h3>
           <div class="non-view-mechanisms">
         <a class="mechanism-card tone-ii" href="#methods" data-jump="II">
-          <span class="roman">II</span><h4>Spatial query-based</h4><p>Evaluate conditional fields at points or along rays.</p>
+          <span class="roman">II</span><h4>Spatial query-based</h4><p>Evaluate a field at a given 3D point or predict a value for a queried ray.</p>
         </a>
         <a class="mechanism-card tone-iii" href="#methods" data-jump="III">
           <span class="roman">III</span><h4>Regular-grid-indexed</h4><p>Predict field values or primitives at regular grid cells.</p>
         </a>
         <a class="mechanism-card tone-iv" href="#methods" data-jump="IV">
-          <span class="roman">IV</span><h4>Irregular-set-indexed</h4><p>Generate or update primitives indexed by irregular-set elements.</p>
+          <span class="roman">IV</span><h4>Irregular-set-indexed</h4><p>Predict per 3D anchor, existing primitive, or feature token without a preset 3D position.</p>
         </a>
           </div>
         </div>
@@ -128,7 +128,7 @@
       <div class="wrap">
         <div class="section-intro">
           <div><p class="eyebrow">Model index</p><h2 id="methods-title">Methods</h2></div>
-          <p>Browse the methods measured in §5.5 by name or prediction mechanism. Table 4 of the survey also covers methods in the published comparisons in §5.4.</p>
+          <p>Browse the methods measured in §5.5 by name or prediction mechanism. The method overview in §5.4 also includes methods from published comparisons.</p>
         </div>
         <div class="controls">
           <label class="search-label">Search methods<input id="method-query" type="search" placeholder="Try VGGT, MVSplat, or SDF" autocomplete="off"></label>
