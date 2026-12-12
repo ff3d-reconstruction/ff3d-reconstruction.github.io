@@ -16,9 +16,34 @@
   </header>
   <main class="wrap guide">
     <h1>Evaluation guide</h1>
-    <p>These settings describe the measurements in Section 5.5 of the survey. The <a href="data/inputs.csv" download>input manifest</a> lists each method, sample, and actual source and target frame indices. The <a href="data/results.csv" download>result table</a> provides the metrics before display rounding.</p>
-    <h2>Hardware and cost</h2>
-    <p>The measurements used Ubuntu 26.04, an Intel Core Ultra 7 265, an NVIDIA GeForce RTX 4090, and 128 GB of RAM. Total time is the mean across samples of the median of three runs per sample. For each sample, VRAM is the maximum peak allocation over its three runs. Reported VRAM averages those maxima across valid samples. Parameter counts describe the inference system. Precomputed depth-prior generation for CylinderSplat is timed separately.</p>
+    <p>Section 5.5 compares 63 methods in 77 configurations. Each configuration uses the same samples as its comparison group. The 1,025 records count method–sample evaluations across 15 scans, 20 video clips, eight indoor windows and ten panoramic sequences.</p>
+    <section class="record-panel" id="records" aria-labelledby="record-title">
+      <h2 id="record-title">Verify the measurements</h2>
+      <p>Extract the benchmark ZIP and run <code>python verify.py</code> with Python 3.10+ and NumPy. The script checks the published aggregates, pose scores, timing summaries and four paired confidence intervals from recorded measurements.</p>
+      <div class="actions"><a class="button primary" href="downloads/benchmark-records.zip" download>Download benchmark ZIP</a><a class="text-link" href="data/records/configurations.csv" download>77 configurations · CSV</a></div>
+      <p class="record-caption">The package starts from measurement records. To run inference again, obtain the datasets, model weights, original implementations and method-specific adapters separately.</p>
+    </section>
+    <div class="record-links">
+      <section><h3>Inputs and models</h3>
+        <a href="data/inputs.csv" download>Input and target frames</a>
+        <a href="data/records/settings.json" download>Model options and hashes</a>
+        <a href="data/records/protocol.json" download>Scoring protocol</a>
+      </section>
+      <section><h3>Quality and uncertainty</h3>
+        <a href="data/results.csv" download>Configuration means</a>
+        <a href="data/records/samples.csv" download>1,025 sample scores</a>
+        <a href="data/records/frames.csv" download>3,752 frame scores</a>
+        <a href="data/records/poses.csv" download>452 pose pairs</a>
+        <a href="data/records/comparisons.csv" download>Paired comparisons</a>
+        <a href="data/records/proximity.csv" download>FreeSplat view proximity</a>
+      </section>
+      <section><h3>Time and memory</h3>
+        <a href="data/records/runs.csv" download>Individual timing trials</a>
+        <a href="data/records/stages.csv" download>Stage timings</a>
+        <a href="data/records/separate.csv" download>Fusion and depth priors</a>
+      </section>
+    </div>
+    <p>Join records by <code>setting</code>, <code>method</code> and <code>sample</code>. Keep identifiers as text to preserve leading zeros. In the results CSV, <code>id</code> identifies the method and the part of <code>group</code> before the first colon gives the setting.</p>
     <h2>Benchmark settings</h2>
     <div class="table-box" tabindex="0" aria-label="Benchmark settings">
       <table>
@@ -31,15 +56,33 @@
         </tbody>
       </table>
     </div>
-    <h2>Interpreting specific configurations</h2>
+    <h2>Scoring and alignment</h2>
+    <p><strong>Surface geometry.</strong> DTU uses 0.2 mm sampling and a 60 mm bounding-box margin. Each directional mean retains distances below 20 mm. The sample CSV includes both retained fractions. ScanNet uses a single similarity transform fitted to valid correspondences in frame one and averages the scores of frames two and three. The train and validation columns use the official ScanNet split, with four windows each. Training exposure to individual scans is uncertain.</p>
+    <p><strong>Relative pose.</strong> For each image pair, take the larger of the rotation and translation-direction errors in degrees as <em>e</em>. The normalized integral of threshold accuracy gives <code>100 × max(0, 1 − e/30)</code>. Average the three pair contributions per ScanNet window or use one pair per Matterport3D sequence. Then average equally over samples. The ten panorama pairs have identical reference motion, so a constant prediction matching that motion scores 100%. Treat this result as a fixed-motion diagnostic.</p>
+    <p><strong>Panoramic geometry.</strong> For each sequence, scale both views by the ratio of reference to predicted camera baseline. Depth scores use valid pixels in the two source frames. Point clouds are expressed in the first camera frame and sampled at the centroids of occupied 2 cm voxels. The F-score threshold is 5 cm on both indoor geometry tasks.</p>
+    <p><strong>Image quality.</strong> Average image scores within each sample before averaging across samples. PSNR is computed in dB per target. For ZipSplat we used camera priors, full capacity without token clustering, and source-only alignment with TokenBA disabled. For FreeSplat the three input frames form a subset of the ten. Both setups use the same four targets per window.</p>
+    <h2>Paired differences</h2>
+    <p>The differences below use unrounded observations. We resample matched differences within each comparison 100,000 times, with replacement, at the original sample size. Intervals use the 2.5th and 97.5th percentiles of the means and are exploratory, without adjustment for multiple comparisons.</p>
+    <div class="table-box" tabindex="0" aria-label="Paired differences and percentile intervals">
+      <table><thead><tr><th scope="col">First minus second</th><th scope="col">Metric</th><th scope="col">Pairs</th><th scope="col">Mean difference</th><th scope="col">95% interval</th></tr></thead>
+      <tbody>
+        <tr><td>CasDiffMVS − CasMVSNet</td><td>Overall error (mm)</td><td>15 scans</td><td>−0.014</td><td>[−0.038, 0.007]</td></tr>
+        <tr><td>ReSplat − MVSplat</td><td>PSNR (dB)</td><td>20 clips</td><td>+5.30</td><td>[4.26, 6.22]</td></tr>
+        <tr><td>FreeSplat, 10 − 3 inputs</td><td>PSNR (dB)</td><td>8 windows</td><td>+3.93</td><td>[1.84, 6.47]</td></tr>
+        <tr><td>PanSplat − CylinderSplat</td><td>WS-PSNR (dB)</td><td>10 sequences</td><td>+0.20</td><td>[−0.77, 1.23]</td></tr>
+      </tbody></table>
+    </div>
+    <p>In the FreeSplat comparison, mean nearest-camera distance fell from 13.8 to 3.7 cm and the corresponding mean optical-axis angle from 8.35° to 1.47°. The sampling change affected both the number and proximity of the input views.</p>
+    <h2>Hardware and timing boundaries</h2>
+    <p>Experiments used Ubuntu 26.04, an Intel Core Ultra 7 265, a GeForce RTX 4090 and 128 GB of RAM. The 3,075 primary trials give three measurements per sample. Take the median total time and the maximum peak GPU allocation for each sample, then average these values across samples.</p>
     <ul>
-      <li>All ten Matterport3D pairs share the same relative motion: zero relative rotation and the same 2 m translation. A constant baseline that returns this reference motion scores 100% AUC@30°. Pose AUC is therefore a diagnostic for this setting. Depth and point-cloud results use the reference baseline for scale alignment.</li>
-      <li>In the ScanNet run, camera decoding accounts for 52.893 s of Fast3R's 53.018 s total. The network forward pass takes 0.082 s. Depth Anything 3 uses the DA3-LARGE-1.1 checkpoint.</li>
-      <li>ZipSplat uses full capacity (r = 1) in the six-view RealEstate10K setup, with one decoded token per image patch and no clustering. CylinderSplat combines view-indexed and cylindrical-grid-indexed branches.</li>
+      <li>Registration is included for DUSt3R, MASt3R and Pow3R. MASt3R has 24 additional stage-timing runs, excluded from the primary totals. Fast3R camera decoding takes 52.893 s of its 53.018 s total.</li>
+      <li>Stage records cover 21 configurations. Combined calls and overlapping stages are identified in the data. The separately measured depth fusion for 17 DTU configurations is excluded from the table times.</li>
+      <li>CylinderSplat synthesis takes 0.236 s using a precomputed UniK3D prior. The prior adds 358.83 million parameters and 0.103 s. Adding unrounded means yields an estimated 0.340 s per sequence.</li>
     </ul>
     <h2>Reading the files</h2>
     <ul>
-      <li>Accuracy and completeness use the common evaluation region. For ScanNet geometry, the first frame sets the similarity alignment and the remaining two frames provide the scored surfaces.</li>
+      <li>The run manifest lists the source dimensions and evaluation domain. Model-specific resolutions, inference options and checkpoint filenames appear in the settings file where recorded. Frame indices follow the input manifest.</li>
       <li>The full results CSV stores F-scores as fractions, AUC at 30° in percent, parameter counts as counts, and timing in seconds. A plus sign joins mechanism codes when multiple branches contribute. The chart and setup downloads convert units as shown in the labels.</li>
       <li>The method index links to the corresponding papers and author-provided resources. Dataset entries point to the references used in the survey.</li>
     </ul>

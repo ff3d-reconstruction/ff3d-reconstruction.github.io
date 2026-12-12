@@ -131,6 +131,8 @@ const METRIC = {
   overall_mm:["Overall (mm)",1,3], accuracy_mm:["Accuracy (mm)",1,3],
   completeness_mm:["Completeness (mm)",1,3],
   fscore_05m:["F-score@5 cm (%)",100,1,true], auc_at_30_pct:["AUC@30° (%)",1,1,true],
+  fscore_train_05m:["F-score · train (%)",100,1,true],
+  fscore_val_05m:["F-score · validation (%)",100,1,true],
   accuracy_m:["Accuracy (m)",1,3], completeness_m:["Completeness (m)",1,3],
   rotation_deg:["Rotation error (°)",1,2], translation_deg:["Translation direction error (°)",1,2],
   psnr_db:["PSNR (dB)",1,2,true], ws_psnr_db:["WS-PSNR (dB)",1,2,true],
@@ -141,9 +143,11 @@ const METRIC = {
   median_total:["Total time (s)",1,3], max_peak_allocated_gib:["Peak GPU memory (GiB)",1,2],
   system_params:["System parameters (M)",1e-6,2], gaussian_count:["Gaussians (K)",1e-3,1],
   median_depth_prior_generation_s:["Depth prior time (s)",1,3],
+  estimated_with_prior_s:["Est. with prior (s)",1,3],
+  offline_prior_params:["Prior parameters (M)",1e-6,2],
 };
-const NOT_QUALITY = new Set(["median_total","max_peak_allocated_gib","system_params","gaussian_count","median_depth_prior_generation_s"]);
-const PERCENT_METRICS = new Set(["fscore_05m", "fusion_fscore_05m", "auc_at_30_pct"]);
+const NOT_QUALITY = new Set(["median_total","max_peak_allocated_gib","system_params","gaussian_count","median_depth_prior_generation_s","estimated_with_prior_s","offline_prior_params"]);
+const PERCENT_METRICS = new Set(["fscore_05m", "fusion_fscore_05m", "fscore_train_05m", "fscore_val_05m", "auc_at_30_pct"]);
 const valueAt = (row, key) => Number.isFinite(row[key]) ? row[key] * METRIC[key][1] : null;
 const formatValue = (row, key) => valueAt(row, key)?.toFixed(METRIC[key][2]) ?? "NA";
 
@@ -243,9 +247,10 @@ function makeScatter(canvas, tip) {
 }
 
 const SETUP_NOTES = {
+  "G:calibrated": "Time excludes evaluator-side depth fusion. Separate measurements are in the benchmark records. Errors average distances below 20 mm in each direction.",
   "N6": "ZipSplat uses full capacity (r = 1), retaining one decoding token per input patch without clustering. This measured configuration is view-indexed.",
-  "A3": "The eight windows include four official ScanNet training scans and four validation scans. Depth Anything 3 uses DA3-LARGE-1.1. In the Fast3R run, camera decoding accounts for 52.893 s of the 53.018 s total.",
-  "P-NVS:native_erp": "CylinderSplat combines view-indexed and cylindrical-grid-indexed branches. Generation of its precomputed depth prior is timed separately. Split markers indicate a configuration with more than one mechanism.",
+  "A3": "Split F-scores average four official training scans and four validation scans. Individual checkpoint exposure is uncertain. Times include registration for DUSt3R, MASt3R and Pow3R. Depth Anything 3 uses DA3-LARGE-1.1. In the Fast3R run, camera decoding accounts for 52.893 s of the 53.018 s total.",
+  "P-NVS:native_erp": "CylinderSplat combines view-indexed and cylindrical-grid-indexed branches. The 0.236 s synthesis time excludes prior generation. Adding the separately measured prior gives an estimated 0.340 s per sequence. Split markers indicate a configuration with more than one mechanism.",
   "P-G": "Pose AUC is diagnostic for this fixed-motion setting. All ten pairs share zero relative rotation and the same 2 m translation. A constant baseline that returns the reference motion scores 100%. The geometry evaluation uses the reference baseline for scale alignment.",
 };
 

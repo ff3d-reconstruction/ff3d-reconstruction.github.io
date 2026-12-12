@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "seed": 2026,
+  "warmup": 1,
+  "repeats": 3,
+  "render_hw": {
+    "N2": [
+      256,
+      256
+    ],
+    "N6": [
+      256,
+      256
+    ],
+    "A2-3": [
+      384,
+      512
+    ],
+    "A2-10": [
+      384,
+      512
+    ],
+    "P-NVS": [
+      512,
+      1024
+    ]
+  },
+  "panorama_faces": {
+    "size": 256,
+    "fov_deg": 90,
+    "order": [
+      "front",
+      "right",
+      "back",
+      "left",
+      "up",
+      "down"
+    ]
+  },
+  "dtu": {
+    "spacing_mm": 0.2,
+    "patch_mm": 60,
+    "max_dist_mm": 20,
+    "reprojection_px": 1,
+    "relative_depth_error": 0.01,
+    "required_sources": 2,
+    "confidence": 0.8
+  },
+  "scannet": {
+    "fscore_m": 0.05,
+    "depth_scale": 1000,
+    "minimum_pose_baseline_m": 1e-06
+  },
+  "panorama_geometry": {
+    "depth_scale": 1000,
+    "scale_alignment": "Reference baseline divided by predicted baseline, once per sequence",
+    "delta": 1.25,
+    "threshold_m": 0.05,
+    "point_sampling": "Centroids of 0.02 m voxels in the first source camera frame",
+    "reference_depth": "Radial depth in mm, frames 00 and 02"
+  },
+  "pose_auc_deg": 30,
+  "lpips_backbone": "VGG16 ImageNet weights, LPIPS v0.1 VGG linear calibration",
+  "ssim": {
+    "win_size": 11,
+    "gaussian_weights": true,
+    "sigma": 1.5,
+    "use_sample_covariance": false
+  },
+  "pose_aggregation": "Average pair contributions within a sample, then average samples"
+}

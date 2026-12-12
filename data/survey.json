@@ -2226,7 +2226,9 @@
       "auc_at_30_pct": 72.68629522840534,
       "median_total": 4.172978997637983,
       "max_peak_allocated_gib": 2.571739673614502,
-      "system_params": 571171208.0
+      "system_params": 571171208.0,
+      "fscore_train_05m": 0.8408036410568827,
+      "fscore_val_05m": 0.7977237770360454
     },
     {
       "id": "mast3r",
@@ -2247,7 +2249,9 @@
       "auc_at_30_pct": 77.63081886226948,
       "median_total": 3.897995323408395,
       "max_peak_allocated_gib": 3.1469096541404724,
-      "system_params": 688638856.0
+      "system_params": 688638856.0,
+      "fscore_train_05m": 0.6238692920911706,
+      "fscore_val_05m": 0.7391597120039352
     },
     {
       "id": "vggt",
@@ -2268,7 +2272,9 @@
       "auc_at_30_pct": 75.75025436073649,
       "median_total": 0.3453741383855231,
       "max_peak_allocated_gib": 5.483357906341553,
-      "system_params": 1256537516.0
+      "system_params": 1256537516.0,
+      "fscore_train_05m": 0.9474850242945086,
+      "fscore_val_05m": 0.8521544927957044
     },
     {
       "id": "pi3",
@@ -2289,7 +2295,9 @@
       "auc_at_30_pct": 86.93077219561022,
       "median_total": 0.14537764893611893,
       "max_peak_allocated_gib": 5.546420574188232,
-      "system_params": 958696732.0
+      "system_params": 958696732.0,
+      "fscore_train_05m": 0.9536269078268471,
+      "fscore_val_05m": 0.9768148377314761
     },
     {
       "id": "mapanything",
@@ -2310,7 +2318,9 @@
       "auc_at_30_pct": 65.01991482304282,
       "median_total": 0.4291152794030495,
       "max_peak_allocated_gib": 5.19828462600708,
-      "system_params": 1228491222.0
+      "system_params": 1228491222.0,
+      "fscore_train_05m": 0.8026289868909436,
+      "fscore_val_05m": 0.778145089992863
     },
     {
       "id": "da3",
@@ -2331,7 +2341,9 @@
       "auc_at_30_pct": 81.11993859778944,
       "median_total": 0.09923461265861988,
       "max_peak_allocated_gib": 2.67543888092041,
-      "system_params": 410941767.0
+      "system_params": 410941767.0,
+      "fscore_train_05m": 0.8161211417868094,
+      "fscore_val_05m": 0.7958920781221115
     },
     {
       "id": "fast3r",
@@ -2352,7 +2364,9 @@
       "auc_at_30_pct": 45.91474460274188,
       "median_total": 53.017585056019016,
       "max_peak_allocated_gib": 4.460911750793457,
-      "system_params": 647551368.0
+      "system_params": 647551368.0,
+      "fscore_train_05m": 0.5600588718204992,
+      "fscore_val_05m": 0.6808074124909188
     },
     {
       "id": "cut3r",
@@ -2373,7 +2387,9 @@
       "auc_at_30_pct": 77.02780699921279,
       "median_total": 0.23341267829528078,
       "max_peak_allocated_gib": 3.4221725463867188,
-      "system_params": 793307858.0
+      "system_params": 793307858.0,
+      "fscore_train_05m": 0.7476058753809101,
+      "fscore_val_05m": 0.7843040673204354
     },
     {
       "id": "spann3r",
@@ -2394,7 +2410,9 @@
       "auc_at_30_pct": 66.9302511073724,
       "median_total": 0.20148806110955775,
       "max_peak_allocated_gib": 2.5874829292297363,
-      "system_params": 658691976.0
+      "system_params": 658691976.0,
+      "fscore_train_05m": 0.7211764531443298,
+      "fscore_val_05m": 0.7706365468021259
     },
     {
       "id": "must3r",
@@ -2415,7 +2433,9 @@
       "auc_at_30_pct": 69.05349088180199,
       "median_total": 0.14530352724250406,
       "max_peak_allocated_gib": 2.0560312271118164,
-      "system_params": 423430144.0
+      "system_params": 423430144.0,
+      "fscore_train_05m": 0.7254521641191278,
+      "fscore_val_05m": 0.8184319243399063
     },
     {
       "id": "pow3r",
@@ -2436,7 +2456,9 @@
       "auc_at_30_pct": 72.16041720409729,
       "median_total": 4.156814620189834,
       "max_peak_allocated_gib": 2.303415298461914,
-      "system_params": 555733504.0
+      "system_params": 555733504.0,
+      "fscore_train_05m": 0.8535162831725753,
+      "fscore_val_05m": 0.7444631233661635
     },
     {
       "id": "flare",
@@ -2457,7 +2479,9 @@
       "auc_at_30_pct": 65.01812885040138,
       "median_total": 0.6074382556253113,
       "max_peak_allocated_gib": 8.517744064331055,
-      "system_params": 1403248983.0
+      "system_params": 1403248983.0,
+      "fscore_train_05m": 0.7174390282696377,
+      "fscore_val_05m": 0.7857546923448169
     },
     {
       "id": "worldmirror",
@@ -2478,7 +2502,9 @@
       "auc_at_30_pct": 81.77103287023482,
       "median_total": 0.18748760118614882,
       "max_peak_allocated_gib": 7.5140299797058105,
-      "system_params": 1263337002.0
+      "system_params": 1263337002.0,
+      "fscore_train_05m": 0.8958275149882595,
+      "fscore_val_05m": 0.8916826229876125
     },
     {
       "id": "stream3r",
@@ -2499,7 +2525,9 @@
       "auc_at_30_pct": 73.9369666845761,
       "median_total": 0.17168657068395987,
       "max_peak_allocated_gib": 7.409408092498779,
-      "system_params": 1190596120.0
+      "system_params": 1190596120.0,
+      "fscore_train_05m": 0.8475970504610276,
+      "fscore_val_05m": 0.772256336833653
     },
     {
       "id": "streamvggt",
@@ -2520,7 +2548,9 @@
       "auc_at_30_pct": 77.32675381985867,
       "median_total": 0.23735011729877442,
       "max_peak_allocated_gib": 7.326106071472168,
-      "system_params": 1256537516.0
+      "system_params": 1256537516.0,
+      "fscore_train_05m": 0.2246200676975673,
+      "fscore_val_05m": 0.5614580914046962
     },
     {
       "id": "lingbot-map",
@@ -2541,7 +2571,9 @@
       "auc_at_30_pct": 75.25429124055222,
       "median_total": 0.14013360638637096,
       "max_peak_allocated_gib": 7.521229267120361,
-      "system_params": 1157943540.0
+      "system_params": 1157943540.0,
+      "fscore_train_05m": 0.7932311651236517,
+      "fscore_val_05m": 0.6834736563678255
     },
     {
       "id": "vggt-omega",
@@ -2562,7 +2594,9 @@
       "auc_at_30_pct": 79.2918415746213,
       "median_total": 0.09389127750182524,
       "max_peak_allocated_gib": 6.282163143157959,
-      "system_params": 1143814185.0
+      "system_params": 1143814185.0,
+      "fscore_train_05m": 0.8089480487978373,
+      "fscore_val_05m": 0.8267269853715224
     },
     {
       "id": "amb3r",
@@ -2583,7 +2617,9 @@
       "auc_at_30_pct": 76.89217057478187,
       "median_total": 0.36100532062118873,
       "max_peak_allocated_gib": 5.938708305358887,
-      "system_params": 1563123934.0
+      "system_params": 1563123934.0,
+      "fscore_train_05m": 0.8917169251806107,
+      "fscore_val_05m": 0.8985913114146031
     },
     {
       "id": "freesplat",
@@ -2678,7 +2714,9 @@
       "median_total": 0.23635064898990094,
       "max_peak_allocated_gib": 7.791145944595337,
       "system_params": 13432477.0,
-      "median_depth_prior_generation_s": 0.10317561230622233
+      "median_depth_prior_generation_s": 0.10317561230622233,
+      "offline_prior_params": 358826124.0,
+      "estimated_with_prior_s": 0.3395262612961233
     },
     {
       "id": "omnisplat",

@@ -1,0 +1,1827 @@
+[
+  {
+    "setting": "G",
+    "method": "casmvsnet",
+    "adapter": "casmvsnet",
+    "options": {},
+    "checkpoint_files": [
+      {
+        "name": "casmvsnet.ckpt",
+        "bytes": 11308630,
+        "sha256": "ac343e1a6fcec1f6f1cf13a8fd04a9831c0ce09854b73e396dc1d82926eb35dd"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "volrecon",
+    "adapter": "dtu_additional.py",
+    "options": {
+      "volume_resolution": 96,
+      "render_offset_mm": 0,
+      "source_set": 0,
+      "ray_batch": 1200,
+      "confidence": "positive finite native fusion input"
+    },
+    "checkpoint_files": [
+      {
+        "name": "epoch=15-step=193199.ckpt",
+        "bytes": 10697739,
+        "sha256": "8e5bf0c9265d66199a42fb17f5a6d0c4fe1cf30dcf22cc7748e633c63eac17a9"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "uforecon",
+    "adapter": "dtu_additional.py",
+    "options": {
+      "preset": "author DTU correlation volume and MVS depth guidance",
+      "render_offset_mm": 0,
+      "ray_batch": 800
+    },
+    "checkpoint_files": [
+      {
+        "name": "uforecon.ckpt",
+        "bytes": 10178789,
+        "sha256": "c5cd13d79a0fbd84ed79b383b809d1c6fbba9a6e9c4e1a9e8d2e3b9dcf01fc7f"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "patchmatchnet",
+    "adapter": "dtu_additional.py",
+    "options": {
+      "input_hw": [
+        1200,
+        1600
+      ],
+      "depth_bounds": "DTU minimum and sampled interval"
+    },
+    "checkpoint_files": [
+      {
+        "name": "model_000007.ckpt",
+        "bytes": 2748902,
+        "sha256": "e90fc16f7a7680085d4c52b31f1098ea34ede4c0f26faeaf863560bef2189d59"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "transmvsnet",
+    "adapter": "author_cascades.py",
+    "options": {
+      "preset": "author DTU TransMVSNet, linear attention and torchvision DCNv2",
+      "views": 3
+    },
+    "checkpoint_files": [
+      {
+        "name": "transmvsnet_dtu.ckpt",
+        "bytes": 14149964,
+        "sha256": "05243240ac9bdd916c9c72fe415b8d7fcfe471cf220ff81d0fdcb86b7dfa44b4"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "sparseneus",
+    "adapter": "sparseneus_adapter.py",
+    "options": {
+      "preset": "author generalized LOD1, 360³, zero level",
+      "input_hw": [
+        512,
+        640
+      ],
+      "camera_input": "three calibrated RGB views"
+    },
+    "checkpoint_files": [
+      {
+        "name": "ckpt.pth",
+        "bytes": 6859767,
+        "sha256": "ee9a0027096b3f4f304e2801ebe41545241f974f7d812dc802ac70c8aeeab2b2"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "retr",
+    "adapter": "dtu_additional.py",
+    "options": {
+      "samples_per_ray": 128,
+      "volume_resolution": 128,
+      "render_offset_mm": 0,
+      "ray_batch": 1200
+    },
+    "checkpoint_files": [
+      {
+        "name": "epoch=15-step=205808.ckpt",
+        "bytes": 12635363,
+        "sha256": "75756d5394a11255254a23a0d15f2f39ec861cb6285661c13806d8fd316b4e59"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "mvsnet",
+    "adapter": "mvsnet_tf",
+    "options": {
+      "preset": "DTU 3DCNN, 3 views, 192 hypotheses, interval scale 1.06",
+      "graph": "author TensorFlow v1 graph on compat.v1"
+    },
+    "checkpoint_files": [
+      {
+        "name": "tf_model_dtu_200301.zip",
+        "bytes": 26842430,
+        "sha256": "f9065192fdea8b765145d8b1da10b20e1a509267285fc634060aa9527879c641"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "itermvs",
+    "adapter": "dtu_additional.py",
+    "options": {
+      "preset": "author DTU four iterations",
+      "num_calibrated_views": 3
+    },
+    "checkpoint_files": [
+      {
+        "name": "model_000015.ckpt",
+        "bytes": 4177299,
+        "sha256": "44fbe8e536f94b5df03c7a1cc170c8224f69ecf1d51e6195279067fa9d8c0378"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "ucsnet",
+    "adapter": "dtu_additional.py",
+    "options": {
+      "preset": "author UCSNet [64,32,8], lambda 1.5",
+      "num_calibrated_views": 3
+    },
+    "checkpoint_files": [
+      {
+        "name": "model.ckpt",
+        "bytes": 11358962,
+        "sha256": "4c7f2e56978b6b23b664478659f1fb46d9753e46bc04538c30f5938e462d731a"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "cvp-mvsnet",
+    "adapter": "dtu_pyramids.py",
+    "options": {
+      "preset": "CVP author test, five scales, top-left 1600×1184",
+      "views": 3
+    },
+    "checkpoint_files": [
+      {
+        "name": "model_000027.ckpt",
+        "bytes": 6737693,
+        "sha256": "5d77df2baf7facb91165d367950b84faa78d5fe8201eb562d7fd483a4f402fcb"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "vis-mvsnet",
+    "adapter": "dtu_pyramids.py",
+    "options": {
+      "preset": "Vis author DTU, soft, center crop 1600×1184, interval 0.75",
+      "views": 3
+    },
+    "checkpoint_files": [
+      {
+        "name": "20000.tar",
+        "bytes": 4758650,
+        "sha256": "4e172887e429e77759c56df2201f2b3c8978cca656992107947c6987a97be05a"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "unimvsnet",
+    "adapter": "author_cascades.py",
+    "options": {
+      "preset": "author DTU adaptive aggregation and unification",
+      "views": 3
+    },
+    "checkpoint_files": [
+      {
+        "name": "unimvsnet_dtu.ckpt",
+        "bytes": 11323067,
+        "sha256": "07f2d11eaa21b4082cb546116a83a972feb52bc7af2c2f1d1f35f41830b0e23a"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "geomvsnet",
+    "adapter": "author_cascades.py",
+    "options": {
+      "preset": "author DTU raw, four stages",
+      "views": 3
+    },
+    "checkpoint_files": [
+      {
+        "name": "geomvsnet_dtu.ckpt",
+        "bytes": 184081353,
+        "sha256": "f8079de2faba6f7fc28299b70788b327be254fcd73dcff52472176c032223ed2"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "casdiffmvs",
+    "adapter": "casdiffmvs",
+    "options": {},
+    "checkpoint_files": [
+      {
+        "name": "casdiffmvs_weights.zip",
+        "bytes": 37321311,
+        "sha256": "c893c912547bd409dac17877a81cb843ba14a5d1ed2947bdb25aedd9ccd9d38d"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "monomvsnet",
+    "adapter": "author_cascades.py",
+    "options": {
+      "preset": "author DTU test_dtu_pcd with inverse depth and TEED",
+      "views": 3
+    },
+    "checkpoint_files": [
+      {
+        "name": "monomvsnet_dtu.pth",
+        "bytes": 133972608,
+        "sha256": "d45ad406a8990c19811b9fc693921f8e2d9680349bce7d22f9628b508ee36860"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "svrecon",
+    "adapter": "dtu_additional.py",
+    "options": {
+      "render_offset_mm": 0,
+      "render_cameras": "original input cameras",
+      "source_mode": "all",
+      "ray_batch": 256,
+      "confidence": "positive finite prediction; retain raw author entropy"
+    },
+    "checkpoint_files": [
+      {
+        "name": "SV_Recon.ckpt",
+        "bytes": 344903816,
+        "sha256": "97289e07111f24631e7af186ea6fe92cfc8275bbe2a5a5b9860b3ac9dfd2ce4e"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "fus3d",
+    "adapter": "fus3d_adapter.py",
+    "options": {
+      "preset": "author 64³ DTU SDF, 448×448, zero level set",
+      "camera_input": "RGB only",
+      "bbox": [
+        [
+          -1,
+          -1,
+          1.3
+        ],
+        [
+          1,
+          1,
+          3.3
+        ]
+      ]
+    },
+    "checkpoint_files": [
+      {
+        "name": "sdf_only_final_dtu.ckpt",
+        "bytes": 6513571721,
+        "sha256": "6d3864b39281208db2a9e46955d290c1a71aefc3533aabd45806baee15a1e58b"
+      }
+    ]
+  },
+  {
+    "setting": "G",
+    "method": "mvsanywhere",
+    "adapter": "dtu_additional.py",
+    "options": {
+      "preset": "HERO, 640×480, one refinement",
+      "confidence": "author depth validity mask",
+      "translations_in_model": "metres",
+      "prediction_space": "DTU millimetres"
+    },
+    "checkpoint_files": [
+      {
+        "name": "mvsanywhere_hero.ckpt",
+        "bytes": 2420601860,
+        "sha256": "00878bab903b1d384cd6bb9ea092e247a9036d429cb8bcc3d6dcbb81f67e556d"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "volsplat",
+    "adapter": "gaussian",
+    "options": {
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 0.5,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "volsplat",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "voxel_resolution": 0.001,
+        "num_scales": 2,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "volsplat-re10k-256x256.ckpt",
+        "bytes": 1657042238,
+        "sha256": "e87addd6055e532e2fd49d0a5ca62cbd0f69bf1cbf6391fa08d4901668895950"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "locosplat",
+    "adapter": "gaussian",
+    "options": {
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 0.5,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "volsplat_ngp",
+        "num_depth_candidates": 64,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "voxel_resolution": 0.001,
+        "grid_finest_voxel": 0.001,
+        "grid_num_levels": 2,
+        "num_scales": 2,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "locosplat_re10k_6v.ckpt",
+        "bytes": 396854652,
+        "sha256": "03b03e4531167a65d8caa03dcf905212aaa4a2df408b3d4af6bd6d9adeb0485b"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "mvsplat",
+    "adapter": "gaussian",
+    "options": {
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 1.0,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "costvolume",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "mvsplat-re10k-baseline-256x256.ckpt",
+        "bytes": 144096044,
+        "sha256": "50920941f14d9bea87806ef6c202f634935f64c194e6eea70bd8b09abfa5b0ed"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "pixelsplat",
+    "adapter": "gaussian",
+    "options": {
+      "pixel_cross_attention_ray_chunk": 256,
+      "deformable_attention_backend": null,
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": true,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "epipolar",
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 3,
+        "num_monocular_samples": 32
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "pixelsplat-re10k-baseline-256x256.ckpt",
+        "bytes": 1308829572,
+        "sha256": "c4cb35c7075396465e90a93cb907effdb989a8c74b0208b3f74c839facf64de4"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "canonicalgs",
+    "adapter": "canonicalgs_adapter.py",
+    "options": {
+      "preset": "author RE10K six-view, mean evidence fusion, voxel scale 3.0",
+      "input_hw": [
+        256,
+        256
+      ],
+      "depth_bounds": [
+        0.5,
+        100.0
+      ],
+      "camera_scale": "original RE10K units"
+    },
+    "checkpoint_files": [
+      {
+        "name": "re10k.ckpt",
+        "bytes": 186267822,
+        "sha256": "363532207831a0499b01d3757f1eb1967933424340db6c3783f4130e45ae3c2d"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "depthsplat",
+    "adapter": "gaussian",
+    "options": {
+      "pixel_cross_attention_ray_chunk": null,
+      "deformable_attention_backend": null,
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 0.5,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "depthsplat",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "num_scales": 2,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "depthsplat-re10k-baseline-256x256.ckpt",
+        "bytes": 1449970057,
+        "sha256": "96e687789a2d556d0ff89ac4dd65fa493a1825f0220cc17c7a045f6b68d54fed"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "ggn",
+    "adapter": "gaussian",
+    "options": {
+      "pixel_cross_attention_ray_chunk": null,
+      "deformable_attention_backend": null,
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 1.0,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "costvolume",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "ggn-re10k-baseline-256x256.ckpt",
+        "bytes": 145862794,
+        "sha256": "8ae9eb075d01ac82efe071af1b33b5fba90745f2ac9bf336717dabe18838a224"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "globalsplat",
+    "adapter": "globalsplat_adapter.py",
+    "options": {
+      "preset": "author static RE10K 16k stage 3",
+      "scene_scale": "author normalization over the known camera rig"
+    },
+    "checkpoint_files": [
+      {
+        "name": "globalsplat-re10k-16k-noopacity.ckpt",
+        "bytes": 337435254,
+        "sha256": "7069e1e2c72c2d08ecdf68a544ea024d24bd33461c39fa389eb94bc7b34d047a"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "worldmirror",
+    "adapter": "worldmirror_adapter.py",
+    "options": {
+      "image_width": 518,
+      "camera_input": "source camera and ray priors",
+      "target_alignment": "first predicted pose + source median baseline scale"
+    },
+    "checkpoint_files": [
+      {
+        "name": "config.json",
+        "bytes": 421,
+        "sha256": "667cbe60c0cb0b16aee1ffa359e3b25fd3426c2b68a652d5258815fb2e66bb19"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 5053546720,
+        "sha256": "84d13afa4a55eb4969041e844ff9643e6fb1e131df503f962083ae97f1f35392"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "yonosplat",
+    "adapter": "gaussian",
+    "options": {
+      "pixel_cross_attention_ray_chunk": null,
+      "deformable_attention_backend": null,
+      "dataset_preset": {},
+      "encoder_preset": {
+        "name": "yonosplat",
+        "num_surfaces": 1,
+        "gaussians_per_axis": 14
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "re10k_224x224_ctx2to32.ckpt",
+        "bytes": 3860408133,
+        "sha256": "f187ba8926e14e656fc382f429ae22506b9030a7409b6f1ba40c3a96e20426da"
+      }
+    ]
+  },
+  {
+    "setting": "N6",
+    "method": "zipsplat",
+    "adapter": "zipsplat_adapter.py",
+    "options": {
+      "camera_priors": true,
+      "compression": 1.0,
+      "token_ba": false,
+      "alignment": "source-only; first-view orientation, median source baseline ratio"
+    },
+    "checkpoint_files": [
+      {
+        "name": "zipsplat-da3g-252.tar",
+        "bytes": 6004543199,
+        "sha256": "4e43156d613708453507a0733735018c12f05ea84345ddfe2e57af96b128489f"
+      }
+    ]
+  },
+  {
+    "setting": "N2",
+    "method": "mvsplat",
+    "adapter": "gaussian",
+    "options": {
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 1.0,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "costvolume",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "re10k.ckpt",
+        "bytes": 48019233,
+        "sha256": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a"
+      }
+    ]
+  },
+  {
+    "setting": "N2",
+    "method": "pixelnerf",
+    "adapter": "pixelnerf_adapter.py",
+    "options": {
+      "preset": "author DTU, cross-domain 2-view",
+      "ray_batch": 1024,
+      "native_ray_bounds": [
+        0.1,
+        5.0
+      ],
+      "input_pose_scale": "dataset units"
+    },
+    "checkpoint_files": [
+      {
+        "name": "dtu_pixel_nerf.pth",
+        "bytes": 112819893,
+        "sha256": "819f97fc64183a6bc2811b2403a6c5d836203b84f804a98ab4faa7bff863fc0e"
+      }
+    ]
+  },
+  {
+    "setting": "N2",
+    "method": "ibrnet",
+    "adapter": "ray_nvs.py",
+    "options": {
+      "preset": "author pretraining checkpoint, common two-view cross-domain setup",
+      "views": 2,
+      "near_far": [
+        1,
+        100
+      ]
+    },
+    "checkpoint_files": [
+      {
+        "name": "pretrained_model.zip",
+        "bytes": 99371151,
+        "sha256": "4b07bb3ece54e8817d32b7af7a10f02baee51ccfcf5719fca62e06b4836c809a"
+      }
+    ]
+  },
+  {
+    "setting": "N2",
+    "method": "murf",
+    "adapter": "murf_adapter.py",
+    "options": {
+      "preset": "author RealEstate10K 2-view, 256×256",
+      "source_encoder": "cached once per sample"
+    },
+    "checkpoint_files": [
+      {
+        "name": "murf-realestate10k-2view-74b3217d.pth",
+        "bytes": 22710971,
+        "sha256": "74b3217dc10bdd0f15bde6d448acf52d6c8413602f25783bff33c1fa15d097d7"
+      }
+    ]
+  },
+  {
+    "setting": "N2",
+    "method": "latentsplat",
+    "adapter": "gaussian",
+    "options": {
+      "pixel_cross_attention_ray_chunk": null,
+      "deformable_attention_backend": null,
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": true,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "epipolar",
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 3,
+        "num_monocular_samples": 32
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "re10k.ckpt",
+        "bytes": 1975936078,
+        "sha256": "4afde2525a16c8cbd35760bb046231e3aa0f5a433e7b74ee556fca5953601fbf"
+      }
+    ]
+  },
+  {
+    "setting": "N2",
+    "method": "hisplat",
+    "adapter": "gaussian",
+    "options": {
+      "pixel_cross_attention_ray_chunk": null,
+      "deformable_attention_backend": null,
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 1.0,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "costvolume_pyramid",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "hisplat_re10k.ckpt",
+        "bytes": 1119393897,
+        "sha256": "786f4c9eeac0c979dbd9b02b2a0eae2a4fed77a5716bce487913d536b699952a"
+      }
+    ]
+  },
+  {
+    "setting": "N2",
+    "method": "gnt",
+    "adapter": "ray_nvs.py",
+    "options": {
+      "preset": "author pretraining checkpoint, common two-view cross-domain setup",
+      "views": 2,
+      "near_far": [
+        1,
+        100
+      ]
+    },
+    "checkpoint_files": [
+      {
+        "name": "model_720000.pth",
+        "bytes": 117498781,
+        "sha256": "3b06ccad304b0fd70457d9601917e94bf950feafc3b7beeda230db4bc579f2ee"
+      }
+    ]
+  },
+  {
+    "setting": "N2",
+    "method": "gefu",
+    "adapter": "gefu_adapter.py",
+    "options": {
+      "preset": "author DTU generalized checkpoint, two calibrated sources",
+      "input_hw": [
+        256,
+        256
+      ],
+      "depth_bounds": [
+        0.5,
+        100.0
+      ]
+    },
+    "checkpoint_files": [
+      {
+        "name": "gefu_dtu_pretrained.pth",
+        "bytes": 38156077,
+        "sha256": "f62ea1a0adddfb45c07fa1cfb4467f20238f0d1a0a2200aeddf6b2a39d903353"
+      }
+    ]
+  },
+  {
+    "setting": "N2",
+    "method": "resplat",
+    "adapter": "gaussian",
+    "options": {
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 0.01,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "resplat",
+        "num_depth_candidates": 128,
+        "num_scales": 1,
+        "shim_patch_size": 4,
+        "downscale_factor": 4
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "resplat-base-re10k-256x256-view2-b90d1b53.pth",
+        "bytes": 888960026,
+        "sha256": "b90d1b530042df1c7a40dcd926ea2308004de6c26c75699a79e061e3fc208db8"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "dust3r",
+    "adapter": "pair_geometry.py",
+    "options": {
+      "alignment": "MST + 300 cosine iterations",
+      "pair_graph": "complete"
+    },
+    "checkpoint_files": [
+      {
+        "name": "config.json",
+        "bytes": 450,
+        "sha256": "3a95c4ea45381e13e998ec059e91f641e3d43b3230e85afb29e46b47e76c1ba5"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 2284790056,
+        "sha256": "7c300a89534113436bde52732d3151212bcbd90f0aa3c8d1496f86d84bfe4b42"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "mast3r",
+    "adapter": "pair_geometry.py",
+    "options": {
+      "alignment": "sparse global alignment + depth, 300 + 300 iterations",
+      "pair_graph": "complete"
+    },
+    "checkpoint_files": [
+      {
+        "name": "config.json",
+        "bytes": 546,
+        "sha256": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 2754661648,
+        "sha256": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "vggt",
+    "adapter": "vggt",
+    "options": {},
+    "checkpoint_files": [
+      {
+        "name": "model.pt",
+        "bytes": 5026874952,
+        "sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "pi3",
+    "adapter": "pi3",
+    "options": {},
+    "checkpoint_files": [
+      {
+        "name": "model.safetensors",
+        "bytes": 3834909248,
+        "sha256": "33580e4702ac671558aedeab1148fd08118f7ce45bdbeb99f3e3cf340062875d"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "mapanything",
+    "adapter": "mapanything",
+    "options": {},
+    "checkpoint_files": [
+      {
+        "name": "config.json",
+        "bytes": 5776,
+        "sha256": "65701d09d99ed37a21d295f0d138978b3d584ab3bccdbcb4a2853da212b676c5"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 4914062480,
+        "sha256": "981f060c64664dff3272b5f5a823d350abe71a2f144444db4cfc325f3ed5a3a0"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "da3",
+    "adapter": "da3",
+    "options": {},
+    "checkpoint_files": [
+      {
+        "name": "config.json",
+        "bytes": 1213,
+        "sha256": "744dcaf53859490ed92fc6cb98d68d3daf624b8c54533aaf604bdb53f06321f5"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 1643843860,
+        "sha256": "739905c423cf0d6ccaf9e61a8401d82ba1ac32d7f4d3ee6dca8f92b377633f64"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "fast3r",
+    "adapter": "recurrent_geometry.py",
+    "options": {
+      "camera_input": "RGB only",
+      "pose_recovery": "author RANSAC-PnP"
+    },
+    "checkpoint_files": [
+      {
+        "name": "config.json",
+        "bytes": 941,
+        "sha256": "88edc53ba652ad835b86af27d980a46808d722b4d8f9d0d4360d05c789ada92b"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 2590286416,
+        "sha256": "1357d42e74539ba03510ea1986c7464a7facf17157779e2b7ebd6284e79e0427"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "cut3r",
+    "adapter": "recurrent_geometry.py",
+    "options": {
+      "camera_input": "RGB only",
+      "revisits": 1
+    },
+    "checkpoint_files": [
+      {
+        "name": "cut3r_512_dpt.pth",
+        "bytes": 3173761006,
+        "sha256": "45f7e98a0a64dbeb54901ae2b878cd8cd125f20a4497316483f0bd6f109f8103"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "spann3r",
+    "adapter": "spann3r_adapter.py",
+    "options": {
+      "input_px": 224,
+      "camera_input": "three ordered RGB",
+      "pose_recovery": "author focal + RANSAC-PnP"
+    },
+    "checkpoint_files": [
+      {
+        "name": "spann3r_101.pth",
+        "bytes": 2635196292,
+        "sha256": "fd51d27b60bc021405a254402c5c01ec7e9650a89c2c2c6c0efc8e40d21a7236"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "must3r",
+    "adapter": "must3r_adapter.py",
+    "options": {
+      "camera_input": "ordered RGB only",
+      "pose_recovery": "author rigid registration of local and world pointmaps",
+      "memory_batches": [
+        2,
+        1
+      ]
+    },
+    "checkpoint_files": [
+      {
+        "name": "MUSt3R_512_cvpr.pth",
+        "bytes": 1693926903,
+        "sha256": "a867f6351dbde1f49b20c1223abd22b3ff7e0ef17d976356e4877ce38d7039e3"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "pow3r",
+    "adapter": "pair_geometry.py",
+    "options": {
+      "camera_input": "RGB only, no priors",
+      "alignment": "MST + 300 cosine iterations",
+      "pair_graph": "complete"
+    },
+    "checkpoint_files": [
+      {
+        "name": "Pow3R_ViTLarge_BaseDecoder_512_linear.pth",
+        "bytes": 2223286338,
+        "sha256": "b766fbf81873a579b8d633d3b1bb30580fa55d8ecf906759d868b6aec8cd624f"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "flare",
+    "adapter": "flare_adapter.py",
+    "options": {
+      "camera_input": "RGB only",
+      "pose_recovery": "author confidence-quantile PnP",
+      "anchor": "first frozen frame"
+    },
+    "checkpoint_files": [
+      {
+        "name": "geometry_pose.pth",
+        "bytes": 5693536983,
+        "sha256": "03d46e974cd1fe92e2605656996dd59aa868a48071439064f33a654a6ef895b7"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "worldmirror",
+    "adapter": "worldmirror_adapter.py",
+    "options": {
+      "image_width": 518,
+      "camera_input": "RGB only",
+      "target_alignment": null
+    },
+    "checkpoint_files": [
+      {
+        "name": "config.json",
+        "bytes": 421,
+        "sha256": "667cbe60c0cb0b16aee1ffa359e3b25fd3426c2b68a652d5258815fb2e66bb19"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 5053546720,
+        "sha256": "84d13afa4a55eb4969041e844ff9643e6fb1e131df503f962083ae97f1f35392"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "stream3r",
+    "adapter": "streaming_geometry.py",
+    "options": {
+      "temporal_inference": "ascending source frame order",
+      "mode": "causal"
+    },
+    "checkpoint_files": [
+      {
+        "name": "config.json",
+        "bytes": 68,
+        "sha256": "6a6965442c7b71ad776f70f35cd66d95803c53f45c9b54ec81a89bf409083dda"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 4762545592,
+        "sha256": "8607bf9b08bf259178607bc7bc57d1bc7b62b4259635df99c41492386b047f04"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "streamvggt",
+    "adapter": "streaming_geometry.py",
+    "options": {
+      "temporal_inference": "ascending source frame order",
+      "mode": "causal"
+    },
+    "checkpoint_files": [
+      {
+        "name": "checkpoints.pth",
+        "bytes": 5026743569,
+        "sha256": "3d3d914d09609fdb485e16947c4885cca0e5ea4e5557598a3b3ffb1cfe0a2f59"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "lingbot-map",
+    "adapter": "streaming_geometry.py",
+    "options": {
+      "attention": "PyTorch SDPA",
+      "scale_frames": "min(8, source count)"
+    },
+    "checkpoint_files": [
+      {
+        "name": "lingbot-map.pt",
+        "bytes": 4632303465,
+        "sha256": "ee665103348e07e6b826d529b8e61de8f413d5432a4f2e84970d6c8fd2e1cd72"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "vggt-omega",
+    "adapter": "vggt_omega",
+    "options": {},
+    "checkpoint_files": [
+      {
+        "name": "vggt_omega_1b_416_reproduce.pt",
+        "bytes": 4576703488,
+        "sha256": "e900833330eb0e570e10543e6108d0dd704fa7c8dbc32738a645987875298896"
+      }
+    ]
+  },
+  {
+    "setting": "A3",
+    "method": "amb3r",
+    "adapter": "amb3r_adapter.py",
+    "options": {
+      "preset": "Base, one author refinement, 518×392",
+      "camera_input": "RGB only"
+    },
+    "checkpoint_files": [
+      {
+        "name": "amb3r.pt",
+        "bytes": 4141474131,
+        "sha256": "2d9342282cce0a20e1074ad1513d9a18c3d100dc06c734a4a11f2d1baeea5239"
+      }
+    ]
+  },
+  {
+    "setting": "A2-3",
+    "method": "freesplat",
+    "adapter": "gaussian",
+    "options": {
+      "dataset_preset": {
+        "image_shape": [
+          384,
+          512
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 0.5,
+        "far": 15.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "freesplat",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "num_views": 3
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "fvt.ckpt",
+        "bytes": 587726189,
+        "sha256": "ca5535ae934e793dbc449dbca87dffccdbfcd31d957b21f1e3beb6aaf9344c2c"
+      }
+    ]
+  },
+  {
+    "setting": "A2-10",
+    "method": "freesplat",
+    "adapter": "gaussian",
+    "options": {
+      "dataset_preset": {
+        "image_shape": [
+          384,
+          512
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 0.5,
+        "far": 15.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "freesplat",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "num_views": 3
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "fvt.ckpt",
+        "bytes": 587726189,
+        "sha256": "ca5535ae934e793dbc449dbca87dffccdbfcd31d957b21f1e3beb6aaf9344c2c"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "panogrf",
+    "adapter": "panogrf_adapter.py",
+    "options": {
+      "preset": "author Matterport generalizable renderer, 512×1024",
+      "depth_sources": [
+        "habitat_monodepth/checkpoint_100000.pt",
+        "habitat_mvs_depth/checkpoint_100000.pt"
+      ],
+      "depth_range": [
+        0.5,
+        15.0
+      ],
+      "reference_cameras": "two observed ERP images and their calibrated poses",
+      "query_frame": "known target pose, no target pixels"
+    },
+    "checkpoint_files": [
+      {
+        "name": "model.pth",
+        "bytes": 300375665,
+        "sha256": "c1506d3ce1c14dcabea9aa4d321efde1949b9eee31e623b42bca101540b0354c"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "pansplat",
+    "adapter": "pansplat",
+    "options": {
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          512
+        ],
+        "make_baseline_1": false,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 0.45,
+        "far": 10.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "pansplat_enc",
+        "num_depth_candidates": [
+          128,
+          64,
+          32,
+          16
+        ],
+        "shim_patch_size": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "pansplat_last.ckpt",
+        "bytes": 356538035,
+        "sha256": "05b893817f9605d228db20221fbf7b983b35ef9f0473b255afd8409b58782cd1"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "cylindersplat",
+    "adapter": "cylindersplat",
+    "options": {
+      "attention": "PyTorch fused SDPA (xFormers ABI mismatch)",
+      "model_preset": {
+        "far": 15.0,
+        "gpv": 3.0,
+        "hybrid_attn_anchors": 16.0,
+        "hybrid_attn_points": 32.0,
+        "near": 0.1,
+        "num_heads": 8.0
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "model.safetensors",
+        "bytes": 120932028,
+        "sha256": "f7bd8342ff3b01ba150441c5d595396dcdf3d128d6864fd0987307eba1dd4416"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "omnisplat",
+    "adapter": "omnisplat_adapter.py",
+    "options": {
+      "preset": "author OmniScenes Yin–Yang 256, MVSplat weights",
+      "camera": "spherical projection with the supplied c2w",
+      "equi2equi": "pyequilib 0.5.8 with author-documented half-pixel correction"
+    },
+    "checkpoint_files": [
+      {
+        "name": "re10k.ckpt",
+        "bytes": 48019233,
+        "sha256": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "mvsplat",
+    "adapter": "perspective",
+    "options": {
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 1.0,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "costvolume",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "re10k.ckpt",
+        "bytes": 48019233,
+        "sha256": "83d0d9eaa753fa4a1f925288dc1f90b8c3297fad0ab0f6ed1f11a1c5946da25a"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "pixelnerf",
+    "adapter": "pixelnerf_adapter.py",
+    "options": {
+      "preset": "author DTU, cross-domain 2-view",
+      "ray_batch": 1024,
+      "native_ray_bounds": [
+        0.1,
+        5.0
+      ],
+      "input_pose_scale": "dataset units"
+    },
+    "checkpoint_files": [
+      {
+        "name": "dtu_pixel_nerf.pth",
+        "bytes": 112819893,
+        "sha256": "819f97fc64183a6bc2811b2403a6c5d836203b84f804a98ab4faa7bff863fc0e"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "ibrnet",
+    "adapter": "ray_nvs.py",
+    "options": {
+      "preset": "author pretraining checkpoint, common two-view cross-domain setup",
+      "views": 2,
+      "near_far": [
+        1,
+        100
+      ]
+    },
+    "checkpoint_files": [
+      {
+        "name": "pretrained_model.zip",
+        "bytes": 99371151,
+        "sha256": "4b07bb3ece54e8817d32b7af7a10f02baee51ccfcf5719fca62e06b4836c809a"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "murf",
+    "adapter": "murf_adapter.py",
+    "options": {
+      "preset": "author RealEstate10K 2-view, 256×256",
+      "source_encoder": "cached once per sample"
+    },
+    "checkpoint_files": [
+      {
+        "name": "murf-realestate10k-2view-74b3217d.pth",
+        "bytes": 22710971,
+        "sha256": "74b3217dc10bdd0f15bde6d448acf52d6c8413602f25783bff33c1fa15d097d7"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "latentsplat",
+    "adapter": "perspective",
+    "options": {
+      "pixel_cross_attention_ray_chunk": null,
+      "deformable_attention_backend": null,
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": true,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "epipolar",
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 3,
+        "num_monocular_samples": 32
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "re10k.ckpt",
+        "bytes": 1975936078,
+        "sha256": "4afde2525a16c8cbd35760bb046231e3aa0f5a433e7b74ee556fca5953601fbf"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "hisplat",
+    "adapter": "perspective",
+    "options": {
+      "pixel_cross_attention_ray_chunk": null,
+      "deformable_attention_backend": null,
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 1.0,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "costvolume_pyramid",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "hisplat_re10k.ckpt",
+        "bytes": 1119393897,
+        "sha256": "786f4c9eeac0c979dbd9b02b2a0eae2a4fed77a5716bce487913d536b699952a"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "gnt",
+    "adapter": "ray_nvs.py",
+    "options": {
+      "preset": "author pretraining checkpoint, common two-view cross-domain setup",
+      "views": 2,
+      "near_far": [
+        1,
+        100
+      ]
+    },
+    "checkpoint_files": [
+      {
+        "name": "model_720000.pth",
+        "bytes": 117498781,
+        "sha256": "3b06ccad304b0fd70457d9601917e94bf950feafc3b7beeda230db4bc579f2ee"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "gefu",
+    "adapter": "gefu_adapter.py",
+    "options": {
+      "preset": "author DTU generalized checkpoint, two calibrated sources",
+      "input_hw": [
+        256,
+        256
+      ],
+      "depth_bounds": [
+        0.45,
+        10.0
+      ]
+    },
+    "checkpoint_files": [
+      {
+        "name": "gefu_dtu_pretrained.pth",
+        "bytes": 38156077,
+        "sha256": "f62ea1a0adddfb45c07fa1cfb4467f20238f0d1a0a2200aeddf6b2a39d903353"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "pixelsplat",
+    "adapter": "perspective",
+    "options": {
+      "pixel_cross_attention_ray_chunk": null,
+      "deformable_attention_backend": null,
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": true,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "epipolar",
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 3,
+        "num_monocular_samples": 32
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "re10k.ckpt",
+        "bytes": 1308823432,
+        "sha256": "73355f46a582e00811ab6ea1b3bd0aebd873eeb31fdef6cec5890421c15e4536"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "depthsplat",
+    "adapter": "perspective",
+    "options": {
+      "pixel_cross_attention_ray_chunk": null,
+      "deformable_attention_backend": null,
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 0.5,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "depthsplat",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "num_scales": 2,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "depthsplat-gs-base-re10k-256x256-view2-ca7b6795.pth",
+        "bytes": 483358081,
+        "sha256": "ca7b679526afd99773d7842958bd09234191b7561d31c1ee395c5a258ab17e10"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "transplat",
+    "adapter": "perspective",
+    "options": {
+      "pixel_cross_attention_ray_chunk": null,
+      "deformable_attention_backend": "PyTorch grid_sample, chunks of 1024 queries",
+      "dataset_preset": {
+        "image_shape": [
+          256,
+          256
+        ],
+        "make_baseline_1": false,
+        "baseline_epsilon": 0.001,
+        "background_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cameras_are_circular": false,
+        "near": 1.0,
+        "far": 100.0,
+        "max_fov": 100.0
+      },
+      "encoder_preset": {
+        "name": "trans",
+        "num_depth_candidates": 128,
+        "num_surfaces": 1,
+        "gaussians_per_pixel": 1,
+        "shim_patch_size": 4,
+        "downscale_factor": 4,
+        "multiview_trans_attn_split": 2
+      }
+    },
+    "checkpoint_files": [
+      {
+        "name": "re10k.ckpt",
+        "bytes": 546690188,
+        "sha256": "89e43c205a04962e427801385d7d18e74cba063d05a76bf8b28e5fa746a4b69a"
+      }
+    ]
+  },
+  {
+    "setting": "P-NVS",
+    "method": "worldmirror",
+    "adapter": "worldmirror_adapter.py",
+    "options": {
+      "image_width": 518,
+      "camera_input": "source camera and ray priors",
+      "target_alignment": "first predicted pose + source median baseline scale"
+    },
+    "checkpoint_files": [
+      {
+        "name": "config.json",
+        "bytes": 421,
+        "sha256": "667cbe60c0cb0b16aee1ffa359e3b25fd3426c2b68a652d5258815fb2e66bb19"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 5053546720,
+        "sha256": "84d13afa4a55eb4969041e844ff9643e6fb1e131df503f962083ae97f1f35392"
+      }
+    ]
+  },
+  {
+    "setting": "P-G",
+    "method": "panovggt",
+    "adapter": "panovggt",
+    "options": {},
+    "checkpoint_files": [
+      {
+        "name": "model.pt",
+        "bytes": 3939890032,
+        "sha256": "4adab888064ef206c20ab42c08c5f973e3bd98a813fa2c3d849b4d445e278670"
+      }
+    ]
+  },
+  {
+    "setting": "P-G",
+    "method": "any3r",
+    "adapter": "any3r",
+    "options": {},
+    "checkpoint_files": [
+      {
+        "name": "config.json",
+        "bytes": 88,
+        "sha256": "0beb81765845d82bf7aff43c9b3169d85f37a77c5b9ffbd414fcf45d9d7b9169"
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 4580623664,
+        "sha256": "4fa0c8e5ca58ed0fd67b8f4cbdb62ea02bdd60861f3a728314f91f1c322dda60"
+      }
+    ]
+  }
+]
