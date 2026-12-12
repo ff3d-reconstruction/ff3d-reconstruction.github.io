@@ -4,22 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore a survey of feed-forward 3D scene reconstruction by prediction mechanism, dataset, and measured performance.">
-  <meta name="theme-color" content="#ffffff">
-  <title>Feed-Forward 3D Scene Reconstruction · Survey Companion</title>
+  <meta name="theme-color" content="#fffefa">
+  <title>Feed-Forward 3D Scene Reconstruction: A Survey</title>
+  <link rel="preload" href="media/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
   <script type="module" src="app.mjs"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="#top" class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Feed-Forward 3D <span class="wordmark-kind">Survey</span></a>
-      <nav aria-label="Main navigation">
-        <a href="chapters.html">Chapters</a>
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span>Feed-Forward 3D <span class="wordmark-kind">Survey</span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu<span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#overview">Taxonomy</a>
+        <a href="#survey-figure">Chapters</a>
         <a href="#methods">Methods</a>
         <a href="#datasets">Datasets</a>
         <a href="#results">Results</a>
-        <a href="#reproduce">Reproduce</a>
+        <a href="#reproduce">Downloads</a>
         <a href="references.html">References</a>
       </nav>
     </div>
@@ -28,17 +32,92 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Research companion</p>
-          <h1 id="hero-title"><span class="hero-title-accent">Feed-Forward 3D</span><br>Scene Reconstruction</h1>
-          <p class="hero-lede">A survey organized by the units used at each prediction stage. Explore view-indexed prediction and the three mechanisms within non-view-indexed prediction, along with their measured trade-offs.</p>
+          <h1 id="hero-title">Feed-Forward 3D<br>Scene Reconstruction<span class="title-colon">:</span><br><em>A Survey</em></h1>
+          <p class="hero-lede">How do models turn images into 3D scenes? Explore four prediction mechanisms and compare reconstruction quality, runtime and memory across 63 methods.</p>
           <div class="actions">
-            <a class="button primary" href="#methods">Explore methods</a>
-            <a class="button" href="#results">View measured results</a>
+            <a class="button primary" href="#results">Explore results <span aria-hidden="true">→</span></a>
+            <a class="button" href="#reproduce">Get benchmark data</a>
           </div>
         </div>
-        <figure class="hero-photo" id="survey-figure">
+        <figure class="scene" aria-label="Vienna State Opera reconstruction example">
+          <div class="scene-canvas">
+            <img id="scene-image" src="media/opera-cloud.png" width="1090" height="662" alt="Point cloud of the Vienna State Opera façade" fetchpriority="high">
+            <button class="expand" type="button" aria-label="Enlarge scene image" data-zoom="scene-image" title="Enlarge image">⛶</button>
+          </div>
+          <figcaption>
+            <div class="scene-switch" role="group" aria-label="Scene representation">
+              <button type="button" aria-pressed="true" data-scene="cloud">Point cloud</button>
+              <button type="button" aria-pressed="false" data-scene="rgb">RGB</button>
+              <button type="button" aria-pressed="false" data-scene="depth">Depth</button>
+            </div>
+            <span>Vienna State Opera · <a href="references.html#ref-11">TerraSky3D</a></span>
+          </figcaption>
+        </figure>
+      </div>
+      <dl class="wrap counts" aria-label="Survey coverage">
+        <div><dt>Methods evaluated</dt><dd id="count-methods">63</dd></div>
+        <div><dt>Datasets reviewed</dt><dd id="count-datasets">42</dd></div>
+        <div><dt>Configurations</dt><dd id="count-settings">77</dd></div>
+        <div><dt>Method–sample pairs</dt><dd id="count-evaluations">1,025</dd></div>
+        <div><dt>References</dt><dd><a href="references.html">317</a></dd></div>
+      </dl>
+    </section>
+    <section class="wrap section" id="overview" aria-labelledby="overview-title">
+      <div class="section-intro">
+        <h2 id="overview-title">Prediction mechanisms</h2>
+        <p>Select a mechanism to browse the methods that use it.</p>
+      </div>
+      <div class="mechanism-grid" id="taxonomy">
+        <section class="taxonomy-group">
+          <h3>View-indexed prediction</h3>
+          <div class="mechanism-list">
+            <article class="mechanism-card tone-i">
+              <button type="button" data-zoom="unit-1" aria-label="Enlarge image location illustration">
+                <img id="unit-1" src="media/unit-1.png" alt="A pixel and its predicted 3D point" width="900" height="600" loading="lazy">
+              </button>
+              <h4><a href="#methods" data-jump="I"><span class="symbol" aria-hidden="true"></span>Image location<span aria-hidden="true">↗</span></a></h4>
+              <p>Predict at a pixel, patch or continuous position in an input or target view.</p>
+            </article>
+          </div>
+        </section>
+        <section class="taxonomy-group">
+          <h3>Non-view-indexed prediction</h3>
+          <div class="mechanism-list">
+            <article class="mechanism-card tone-ii">
+              <button type="button" data-zoom="unit-2" aria-label="Enlarge spatial query illustration">
+                <img id="unit-2" src="media/unit-2.png" alt="Signed distances at query points on either side of a surface" width="900" height="600" loading="lazy">
+              </button>
+              <h4><a href="#methods" data-jump="II"><span class="symbol" aria-hidden="true"></span>Spatial query<span aria-hidden="true">↗</span></a></h4>
+              <p>Evaluate a 3D field at a specified point or predict a value for a ray.</p>
+            </article>
+            <article class="mechanism-card tone-iii">
+              <button type="button" data-zoom="unit-3" aria-label="Enlarge regular grid illustration">
+                <img id="unit-3" src="media/unit-3.png" alt="A voxel receiving observations from two views" width="900" height="600" loading="lazy">
+              </button>
+              <h4><a href="#methods" data-jump="III"><span class="symbol" aria-hidden="true"></span>Regular grid<span aria-hidden="true">↗</span></a></h4>
+              <p>Predict field values or primitives for individual grid cells, such as voxels.</p>
+            </article>
+            <article class="mechanism-card tone-iv">
+              <button type="button" data-zoom="unit-4" aria-label="Enlarge irregular set illustration">
+                <img id="unit-4" src="media/unit-4.png" alt="Gaussians decoded from an irregular set of anchors" width="900" height="600" loading="lazy">
+              </button>
+              <h4><a href="#methods" data-jump="IV"><span class="symbol" aria-hidden="true"></span>Irregular set<span aria-hidden="true">↗</span></a></h4>
+              <p>Predict per 3D anchor, existing primitive or feature token without a preset position.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="section outline-section" id="survey-figure" aria-labelledby="outline-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="outline-title">Survey outline</h2>
+          <p>Select a chapter or subsection to read its summary and find the papers it cites.</p>
+        </div>
+        <figure class="outline">
+          <div class="outline-viewport" tabindex="0" aria-label="Interactive survey outline">
           <div class="outline-map">
-            <img src="media/survey-outline.webp?v=20df4fbc" width="1800" height="851" alt="The paper's survey outline showing seven numbered chapters and their branches">
+            <img loading="lazy" src="media/survey-outline.webp?v=20df4fbc" width="1800" height="851" alt="The paper's survey outline showing seven numbered chapters and their branches">
             <!-- chapter-links:start -->
             <a class="map-link" href="chapters.html#section-1" aria-label="§1 Introduction" title="§1 Introduction" style="--left:3.164%;--top:0.909%;--span:9.074%;--height:11.709%"></a>
             <a class="map-link" href="chapters.html#section-2" aria-label="§2 Preliminaries" title="§2 Preliminaries" style="--left:13.250%;--top:0.909%;--span:9.469%;--height:11.709%"></a>
@@ -84,60 +163,34 @@
             <a class="map-link" href="chapters.html#section-7" aria-label="§7 Conclusion" title="§7 Conclusion" style="--left:88.819%;--top:0.973%;--span:8.007%;--height:11.709%"></a>
             <!-- chapter-links:end -->
           </div>
+          </div>
           <figcaption>
-            <span class="outline-hint">Select a chapter or subsection</span>
-            <div class="figure-actions"><a class="chapter-list-link" href="chapters.html">Chapter list</a><a href="media/survey-outline-linked.pdf?v=5d9c0810">Linked PDF</a></div>
+            <button type="button" class="text-link" id="expand-outline">Enlarge outline</button>
+            <a href="chapters.html">Chapter list</a>
+            <a href="media/survey-outline-linked.pdf?v=5d9c0810">Linked PDF</a>
           </figcaption>
         </figure>
       </div>
-      <dl class="wrap counts" aria-label="Scope of the survey companion">
-        <div><dt>Prediction mechanisms</dt><dd>4</dd></div>
-        <div><dt>Methods measured in §5.5</dt><dd id="count-methods">63</dd></div>
-        <div><dt>Dataset entries</dt><dd id="count-datasets">42</dd></div>
-        <div><dt>Measured configurations</dt><dd id="count-settings">77</dd></div>
-      </dl>
     </section>
-
-    <section class="wrap section" id="overview" aria-labelledby="overview-title">
-      <div class="section-intro">
-        <h2 id="overview-title">Prediction mechanisms</h2>
-        <p>View-indexed predictions correspond to locations in a specified input or target view. Non-view-indexed predictions use spatial queries, regular-grid cells, or irregular-set elements.</p>
-      </div>
-      <div class="mechanism-grid" id="taxonomy">
-        <a class="mechanism-card tone-i" href="#methods" data-jump="I">
-          <span class="roman">I</span><h3>View-indexed prediction</h3><p>Predict at pixels, patches, or continuous image locations in an input or target view.</p>
-        </a>
-        <div class="taxonomy-group" aria-labelledby="non-view-title">
-          <h3 id="non-view-title">Non-view-indexed prediction</h3>
-          <div class="non-view-mechanisms">
-        <a class="mechanism-card tone-ii" href="#methods" data-jump="II">
-          <span class="roman">II</span><h4>Spatial query-based</h4><p>Evaluate a field at a given 3D point or predict a value for a queried ray.</p>
-        </a>
-        <a class="mechanism-card tone-iii" href="#methods" data-jump="III">
-          <span class="roman">III</span><h4>Regular-grid-indexed</h4><p>Predict field values or primitives at regular grid cells.</p>
-        </a>
-        <a class="mechanism-card tone-iv" href="#methods" data-jump="IV">
-          <span class="roman">IV</span><h4>Irregular-set-indexed</h4><p>Predict per 3D anchor, existing primitive, or feature token without a preset 3D position.</p>
-        </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <dialog id="image-viewer" aria-labelledby="viewer-label">
+      <header><strong id="viewer-label"></strong><button type="button" class="button" id="close-viewer">Close <span aria-hidden="true">×</span></button></header>
+      <div class="viewer-content"></div>
+    </dialog>
 
     <section class="section section-tint" id="methods" aria-labelledby="methods-title">
       <div class="wrap">
         <div class="section-intro">
-          <div><p class="eyebrow">Model index</p><h2 id="methods-title">Methods</h2></div>
-          <p>Browse the methods measured in §5.5 by name or prediction mechanism. The method overview in §5.4 also includes methods from published comparisons.</p>
+          <div><h2 id="methods-title">Methods</h2></div>
+          <p>Find measured methods by name or mechanism, then open the paper or code.</p>
         </div>
         <div class="controls">
           <label class="search-label">Search methods<input id="method-query" type="search" placeholder="Try VGGT, MVSplat, or SDF" autocomplete="off"></label>
           <div class="choice-group" id="method-types" role="group" aria-label="Prediction mechanism">
             <button type="button" data-mechanism="" aria-pressed="true">All</button>
-            <button type="button" data-mechanism="I" aria-pressed="false">I · View</button>
-            <button type="button" data-mechanism="II" aria-pressed="false">II · Query</button>
-            <button type="button" data-mechanism="III" aria-pressed="false">III · Grid</button>
-            <button type="button" data-mechanism="IV" aria-pressed="false">IV · Irregular set</button>
+            <button type="button" data-mechanism="I" class="tone-i" aria-pressed="false"><span class="symbol" aria-hidden="true"></span>View</button>
+            <button type="button" data-mechanism="II" class="tone-ii" aria-pressed="false"><span class="symbol" aria-hidden="true"></span>Query</button>
+            <button type="button" data-mechanism="III" class="tone-iii" aria-pressed="false"><span class="symbol" aria-hidden="true"></span>Grid</button>
+            <button type="button" data-mechanism="IV" class="tone-iv" aria-pressed="false"><span class="symbol" aria-hidden="true"></span>Set</button>
           </div>
         </div>
         <div class="table-box" tabindex="0" aria-label="Method index table"><table>
@@ -153,8 +206,8 @@
 
     <section class="wrap section" id="datasets" aria-labelledby="datasets-title">
       <div class="section-intro">
-        <div><p class="eyebrow">Benchmark directory</p><h2 id="datasets-title">Datasets</h2></div>
-        <p>Browse the survey’s dataset table by benchmark task or observation type. Dataset sizes and reference data follow the cited releases.</p>
+        <div><h2 id="datasets-title">Datasets</h2></div>
+        <p>Filter the 42 datasets by task or observation type. Each entry links to its source.</p>
       </div>
       <div class="controls dataset-controls">
         <label class="search-label">Search datasets<input id="dataset-query" type="search" placeholder="Try Holo360D or laser scan" autocomplete="off"></label>
@@ -174,8 +227,8 @@
     <section class="section results-section" id="results" aria-labelledby="results-title">
       <div class="wrap">
         <div class="section-intro">
-          <div><p class="eyebrow">Empirical comparison</p><h2 id="results-title">Measured results</h2></div>
-          <p>Compare methods under the same input and evaluation settings. Select a benchmark and configuration, then sort scores or inspect the chart.</p>
+          <div><h2 id="results-title">Measured results</h2></div>
+          <p>Compare quality and cost under matched conditions. Use the legend to filter the plot and select a column to sort the table.</p>
         </div>
         <div class="results-workbench">
           <div class="choice-group dataset-tabs" id="result-tabs" role="group" aria-label="Benchmark">
@@ -203,14 +256,15 @@
             <aside aria-label="Plot legend and measurement notes">
               <h3>Prediction mechanism</h3>
               <ul class="chart-key">
-                <li class="tone-i"><span></span>I · View-indexed</li>
-                <li class="tone-ii"><span></span>II · Spatial query</li>
-                <li class="tone-iii"><span></span>III · Regular grid</li>
-                <li class="tone-iv"><span></span>IV · Irregular set</li>
+                <li class="tone-i"><span class="symbol" aria-hidden="true"></span>View-indexed</li>
+                <li class="tone-ii"><span class="symbol" aria-hidden="true"></span>Spatial query</li>
+                <li class="tone-iii"><span class="symbol" aria-hidden="true"></span>Regular grid</li>
+                <li class="tone-iv"><span class="symbol" aria-hidden="true"></span>Irregular set</li>
               </ul>
               <p id="result-note" class="muted"></p>
             </aside>
           </div>
+          <p class="table-key">Bold values mark the best displayed scores within this setup.</p>
           <div class="table-box" tabindex="0" aria-label="Measured performance table"><table>
             <thead id="result-head"></thead><tbody id="result-rows"></tbody>
           </table></div>
@@ -226,8 +280,8 @@
 
     <section class="wrap section" id="reproduce" aria-labelledby="reproduce-title">
       <div class="section-intro">
-        <div><p class="eyebrow">Download</p><h2 id="reproduce-title">Reproduce the comparison</h2></div>
-        <p>Trace the 77 configurations in Section 5.5 to individual samples, camera pairs and timing trials. Run the included Python script to check the scores and paired confidence intervals.</p>
+        <div><h2 id="reproduce-title">Reproduce the comparison</h2></div>
+        <p>Check the scores and confidence intervals with the recorded measurements and Python verification script.</p>
       </div>
       <div class="download-grid">
         <article><h3>Benchmark records</h3><p>Inputs, model settings, individual scores, timings and a verification script.</p><a class="text-link" href="downloads/benchmark-records.zip" download>Download benchmark ZIP</a><a class="text-link" href="evaluation.html#records">Browse files</a></article>
@@ -236,7 +290,7 @@
       </div>
       <div class="takeaways" id="outlook">
         <div><h3>Research directions</h3><p>Geometric constraints, reliable completion, long-range reconstruction, adaptive computation, and improving robustness.</p></div>
-        <div id="takeaways"><h3>What the comparisons show</h3><p>The prediction unit determines where models use and reuse computation. The measured results show how these choices play out under specific observation budgets and tasks.</p></div>
+        <div id="takeaways"><h3>What the comparisons show</h3><p>On RealEstate10K, four six-view methods produced nearly the same number of Gaussians, yet mean runtime ranged from 0.179 to 0.313 seconds.</p></div>
       </div>
     </section>
 
