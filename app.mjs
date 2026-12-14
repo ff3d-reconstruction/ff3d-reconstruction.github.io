@@ -335,6 +335,7 @@ function resultsExplorer(data) {
     const body=$("result-rows");
     body.replaceChildren(...ordered.map(r=>{
       const row=el("tr");
+      row.dataset.reference = r.reference_number;
       cell(row, r.name).append(citeLink(r.reference_number), mechanismTags(r.mechanism));
       metrics.forEach(k=>{
         const value=formatValue(r,k);
@@ -360,6 +361,17 @@ function resultsExplorer(data) {
     const a=el("a"); a.href=url; a.download=dataset.toLowerCase()+"-"+setup.value.replaceAll(":","-")+".csv";
     document.body.append(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  document.addEventListener("timeline-result", ({detail}) => {
+    if (!data.some(r=>r.dataset===detail.dataset && r.group===detail.group && r.reference_number===detail.ref)) return;
+    chooseDataset(detail.dataset);
+    setup.value=detail.group;
+    chooseSetup(false);
+    const row=$("result-rows").querySelector('[data-reference="'+detail.ref+'"]');
+    row.classList.add("tl-selected");
+    row.tabIndex=-1;
+    row.focus({preventScroll:true});
+    row.scrollIntoView({block:"center",inline:"start"});
   });
   const chosen = new URLSearchParams(location.search).get("benchmark");
   chooseDataset(Object.hasOwn(FIRST_GROUP, chosen) ? chosen : "DTU");

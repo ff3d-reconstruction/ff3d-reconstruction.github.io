@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="site.css">
   <script type="module" src="site.mjs"></script>
   <script type="module" src="app.mjs"></script>
+  <script defer src="data/timeline.js"></script>
+  <script defer src="timeline.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -19,6 +21,7 @@
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu<span aria-hidden="true"></span></button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="#overview">Taxonomy</a>
+        <a href="#timeline">Timeline</a>
         <a href="#survey-figure">Chapters</a>
         <a href="#methods">Methods</a>
         <a href="#datasets">Datasets</a>
@@ -107,6 +110,44 @@
           </div>
         </section>
       </div>
+    </section>
+    <section class="section wrap timeline" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-intro">
+        <div><p class="eyebrow">Figure 2</p><h2 id="timeline-title">Method timeline</h2></div>
+        <p>Explore 96 methods by publication period and prediction mechanism. Select a method to read its paper or find its measured results.</p>
+      </div>
+      <div id="timeline-app" hidden>
+        <div class="tl-tools">
+          <div class="tl-types" role="group" aria-label="Prediction mechanism"></div>
+          <div class="tl-filters">
+            <label class="tl-search"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input type="search" placeholder="Find a method" aria-label="Search methods, papers, authors or venues"></label>
+            <select aria-label="Publication period" id="tl-period"><option value="">All periods</option></select>
+            <div class="tl-mode" role="group" aria-label="Display mode"><button type="button" aria-pressed="true" data-mode="chart">Timeline</button><button type="button" aria-pressed="false" data-mode="list">List</button></div>
+          </div>
+        </div>
+        <div class="tl-sub">
+          <span class="tl-hint">Scroll to explore →</span><span id="tl-count" aria-live="polite"></span>
+          <button id="tl-reset" hidden>Reset filters</button>
+          <label><input type="checkbox" id="tl-featured"> Highlights only</label>
+        </div>
+        <div class="tl-scroll" tabindex="0" aria-label="Scrollable timeline">
+          <div id="tl-plot"></div>
+        </div>
+        <div class="tl-empty" hidden>No matches. Try a different name or reset the filters.</div>
+        <p class="tl-footnote">Shading marks the nine highlighted methods. The band widens with the cumulative number of methods shown in the original figure. Dates follow the conference or journal issue.</p>
+        <dialog id="tl-detail" aria-labelledby="tl-title">
+          <button class="tl-close" aria-label="Close paper details" autofocus>×</button>
+          <p class="eyebrow" id="tl-meta"></p>
+          <h3 id="tl-title"></h3>
+          <p id="tl-mechanism"></p>
+          <div class="tl-citation"><h4></h4><p></p></div>
+          <div class="actions"><a class="button primary" id="tl-paper" target="_blank" rel="noopener noreferrer">Open paper ↗</a>
+          <a class="button" id="tl-ref">Reference</a></div>
+          <div id="tl-results"></div>
+        </dialog>
+      </div>
+      <p class="tl-fallback">Open the original figure below if the interactive view is unavailable.</p>
+      <a class="text-link" href="media/prediction-timeline.pdf" download>Download Figure 2 (PDF) ↓</a>
     </section>
     <section class="section outline-section" id="survey-figure" aria-labelledby="outline-title">
       <div class="wrap">
