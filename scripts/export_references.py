@@ -63,6 +63,7 @@ def bibliography(paper, numbered, chapters, sections):
     for key, number in sorted(numbered.items(), key=lambda pair: pair[1]):
         kind, body = entries[key]
         raw = formatted[key]
+        raw = re.sub(r"\\href\{[^{}]*\}\{([^{}]*)\}", r"\1", raw)
         doi = field(body, "doi")
         bbl_href = re.search(r"\\url\{([^}]+)\}", raw)
         url = safe_link("https://doi.org/" + doi) if doi else safe_link(field(body, "url"))
