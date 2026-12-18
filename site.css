@@ -517,3 +517,12 @@ th { font-size:.76rem; }
  .timeline:not(.tl-list) #tl-plot {min-width:0}
  .tl-scroll {overflow:visible}
 }
+
+/* Survey title and affiliations */
+.hero-copy h1 .survey-subtitle {display:block;margin-top:.44em;font:italic .58em/1.13 Georgia,serif;letter-spacing:-.02em;color:var(--accent)}
+.survey-names {margin:1.2rem 0 .6rem;font-size:clamp(.88rem,1.08vw,1rem);line-height:1.65;color:var(--heading);text-wrap:balance}
+.survey-names span {white-space:nowrap}
+.survey-names sup {font-size:.7em;color:var(--accent);margin-left:.08em}
+.survey-affils {display:flex;flex-wrap:wrap;column-gap:.85rem;font-size:.85rem;line-height:1.55;color:var(--muted);margin:0}
+.survey-affils span {display:inline-block}
+.citation-box pre {white-space:pre-wrap;overflow-wrap:anywhere}
