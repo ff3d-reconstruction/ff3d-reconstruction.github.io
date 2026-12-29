@@ -14,29 +14,23 @@ From this checkout:
 Open http://localhost:8127. The site uses browser-native HTML, CSS and JavaScript
 with no build step.
 
-## Contents
+## Updating the companion
 
-- dist/index.html shows the research outline, method and dataset indexes, measured
-  results, and downloads.
-- dist/evaluation.html explains the measurement groups and units.
-- dist/chapters.html provides a target for each chapter and subsection in the
-  outline. scripts/build_chapter_links.py rebuilds the WebP, figure hotspots, and linked PDF from the vector outline.
-  Copy the manuscript's outline artwork and trade-off plot into dist/media,
-  then invoke the script with dist and the deployed site's origin. Run
-  scripts/export_references.py afterwards to attach current citations to the
-  generated chapter guide.
-- dist/references.html lists the numbered manuscript references and includes
-  a BibTeX download. After compiling the English manuscript, run
-  scripts/export_references.py with its LaTeX directory and dist. This updates
-  the bibliography, chapter filters, and chapter-guide links. Re-run
-  scripts/export_data.py to refresh the corresponding method, dataset, and
-  measurement reference numbers and mechanism labels.
-- dist/data/ contains a whitelisted result summary, dataset directory and exact
-  scene/frame index manifest. Inputs and checkpoints are referenced through their
-  author sources.
-- scripts/export_data.py rebuilds the website data from the survey LaTeX and
-  measurement files. Invoke it with the survey workspace root and this project's
-  dist directory as the two positional arguments.
+The timeline contains 97 methods. The benchmark covers 63 methods, 77 configurations and 53 evaluation samples reused across configurations. The reference page combines 132 main and 270 supplemental references, with 88 works in both.
+
+After compiling the English main article and supplement, run the following from the project root using Python with pylatexenc installed.
+
+    python scripts/sync_csur.py PATH_TO_ENGLISH_PROJECT
+
+The exporter reads the two aux files and the shared bibliography. It updates citations, chapter links, method details, and Figure 2 and Figure 7 downloads. M and S denote the main and supplementary bibliographies. Numeric URL fragments are permanent keys defined in scripts/reference-ids.json. Keep this file across updates. The interactive timeline retains independent display coordinates. Check it manually if the set of methods changes. The older single-manuscript exporters are kept for historical use only.
+
+## Reproduce reported aggregates
+
+Download the [benchmark records](https://ff3d-reconstruction.github.io/downloads/benchmark-records.zip) or use this checkout with Python 3.10+ and NumPy. Run the following from the site root.
+
+    python scripts/verify.py dist/data
+
+The [record guide](scripts/records.md) documents file joins, aggregation, alignment and uncertainty. The verification works offline. Rebuilding the public records from the local experiment archive requires NumPy and PyYAML. The export command above regenerates the numerical bundle together with the result table.
 
 The result summary represents the measured runs in §5.5. A plus sign joins
 mechanism codes when multiple branches contribute. F-scores are stored as

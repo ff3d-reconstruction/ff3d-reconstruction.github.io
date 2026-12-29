@@ -30,22 +30,26 @@ const selectOptions = (select, pairs, placeholder) => {
 };
 const uniquePairs = (values) => [...new Set(values)].sort().map(v => [v, v]);
 const pressed = (button, value) => button.setAttribute("aria-pressed", String(value));
-const fade = (node) => node.animate?.([{opacity:.57, transform:"translateY(4px)"}, {opacity:1, transform:"translateY(0)"}], {duration:250,easing:"ease-out"});
+const fade = (node) => !matchMedia("(prefers-reduced-motion: reduce)").matches && node.animate?.([{opacity:.57, transform:"translateY(4px)"}, {opacity:1, transform:"translateY(0)"}], {duration:250,easing:"ease-out"});
 const typeName = {
-  I: ["View-indexed", "#2f6f96"], II: ["Spatial query", "#a3543c"],
-  III: ["Regular grid", "#527087"], IV: ["Irregular set", "#756047"],
+  I: "View-indexed", II: "Spatial query", III: "Regular grid", IV: "Irregular set",
 };
 const mechanismTags = (value) => {
   const group = el("span", null, "mechanism-tags");
-  group.append(...mechanismCodes(value).map(code =>
-    el("span", code + " · " + typeName[code][0], "kind tone-" + code.toLowerCase())
-  ));
+  for (const code of mechanismCodes(value)) {
+    const tag = el("span", typeName[code], "kind tone-" + code.toLowerCase());
+    const shape = el("span", null, "symbol");
+    shape.setAttribute("aria-hidden","true");
+    tag.prepend(shape);
+    group.append(tag);
+  }
   return group;
 };
 const citeLink = (number) => {
-  const node = el("a", "[" + number + "]", "cite-marker");
+  const label = window.citationLabels[number];
+  const node = el("a", "[" + label + "]", "cite-marker");
   node.href = "references.html#ref-" + number;
-  node.setAttribute("aria-label", "Reference " + number);
+  node.setAttribute("aria-label", "Reference " + label);
   return node;
 };
 
@@ -68,8 +72,13 @@ function pageTable(prefix, limit, list, render) {
     next.disabled = page + 1 >= count;
     if (animate) fade(body);
   }
-  prev.addEventListener("click", () => { page--; draw(true); });
-  next.addEventListener("click", () => { page++; draw(true); });
+  function turn(delta) {
+    page += delta;
+    draw(true);
+    body.closest(".table-box").scrollIntoView({block:"start"});
+  }
+  prev.addEventListener("click",()=>turn(-1));
+  next.addEventListener("click",()=>turn(1));
   draw();
   return () => { page = 0; draw(true); };
 }
@@ -131,6 +140,8 @@ const METRIC = {
   overall_mm:["Overall (mm)",1,3], accuracy_mm:["Accuracy (mm)",1,3],
   completeness_mm:["Completeness (mm)",1,3],
   fscore_05m:["F-score@5 cm (%)",100,1,true], auc_at_30_pct:["AUC@30° (%)",1,1,true],
+  fscore_train_05m:["F-score · train (%)",100,1,true],
+  fscore_val_05m:["F-score · validation (%)",100,1,true],
   accuracy_m:["Accuracy (m)",1,3], completeness_m:["Completeness (m)",1,3],
   rotation_deg:["Rotation error (°)",1,2], translation_deg:["Translation direction error (°)",1,2],
   psnr_db:["PSNR (dB)",1,2,true], ws_psnr_db:["WS-PSNR (dB)",1,2,true],
@@ -138,19 +149,21 @@ const METRIC = {
   fusion_fscore_05m:["Fused F-score@5 cm (%)",100,1,true],
   fusion_accuracy_m:["Fused accuracy (m)",1,3], fusion_completeness_m:["Fused completeness (m)",1,3],
   depth_baseline_absrel:["Depth AbsRel",1,3], depth_baseline_mae_m:["Depth MAE (m)",1,3],
-  median_total:["Total time (s)",1,3], max_peak_allocated_gib:["Peak GPU memory (GiB)",1,2],
-  system_params:["System parameters (M)",1e-6,2], gaussian_count:["Gaussians (K)",1e-3,1],
+  median_total:["Measured pipeline time (s)",1,3], max_peak_allocated_gib:["Peak GPU memory (GiB)",1,2],
+  system_params:["Reported parameters (M)",1e-6,2], gaussian_count:["Gaussians (K)",1e-3,1],
   median_depth_prior_generation_s:["Depth prior time (s)",1,3],
+  estimated_with_prior_s:["Est. with prior (s)",1,3],
+  offline_prior_params:["Prior parameters (M)",1e-6,2],
 };
-const NOT_QUALITY = new Set(["median_total","max_peak_allocated_gib","system_params","gaussian_count","median_depth_prior_generation_s"]);
-const PERCENT_METRICS = new Set(["fscore_05m", "fusion_fscore_05m", "auc_at_30_pct"]);
+const NOT_QUALITY = new Set(["median_total","max_peak_allocated_gib","system_params","gaussian_count","median_depth_prior_generation_s","estimated_with_prior_s","offline_prior_params"]);
+const PERCENT_METRICS = new Set(["fscore_05m", "fusion_fscore_05m", "fscore_train_05m", "fscore_val_05m", "auc_at_30_pct"]);
 const valueAt = (row, key) => Number.isFinite(row[key]) ? row[key] * METRIC[key][1] : null;
 const formatValue = (row, key) => valueAt(row, key)?.toFixed(METRIC[key][2]) ?? "NA";
 
 function makeScatter(canvas, tip) {
   let marks = [];
   canvas.addEventListener("pointerleave", () => { tip.hidden = true; });
-  canvas.addEventListener("pointermove", e => {
+  const showTip = e => {
     const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     const point = marks.map(mark => [mark, (mark.x-x)**2+(mark.y-y)**2])
       .filter(([,d]) => d < 108).sort((a,b) => a[1]-b[1])[0]?.[0];
@@ -159,7 +172,9 @@ function makeScatter(canvas, tip) {
     tip.textContent = point.text;
     tip.style.left = Math.max(5, Math.min(x+10,r.width-229)) + "px";
     tip.style.top = Math.max(3,y-63) + "px";
-  });
+  };
+  canvas.addEventListener("pointermove",showTip);
+  canvas.addEventListener("click",showTip);
   function limits(values) {
     const lo = Math.min(...values), hi = Math.max(...values);
     const margin = hi === lo ? Math.max(.03, Math.abs(hi)*.08) : (hi-lo)*.10;
@@ -177,7 +192,7 @@ function makeScatter(canvas, tip) {
     const points = rows.map(r => ({row:r,x:valueAt(r,cost),y:valueAt(r,score)}))
       .filter(p => p.x != null && p.y != null);
     if (!points.length) return;
-    const left = 53, right = w-18, top = 29, bottom = h-45;
+    const left = 51, right = w-22, top = 29, bottom = h-45;
     const xs = points.map(p=>p.x);
     const log = cost === "median_total" && Math.min(...xs)>0 && Math.max(...xs)/Math.min(...xs)>25;
     const conv = (v)=>log ? Math.log10(v) : v;
@@ -189,7 +204,7 @@ function makeScatter(canvas, tip) {
     const xp = (x)=>left+(right-left)*(conv(x)-a)/(b-a);
     const yp = (y)=>bottom-(bottom-top)*(y-d)/(e-d);
     const line = (x0,y0,x1,y1) => { c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); };
-    c.font = "12px \"Segoe UI\", system-ui"; c.fillStyle = "#5b6861"; c.strokeStyle = "#dfe6e1";
+    c.font = '13px "DM Sans", sans-serif'; c.fillStyle = "#415f59"; c.strokeStyle = "#dae5df";
     c.textAlign = "left"; c.textBaseline = "middle";
     c.fillText(METRIC[score][0],left,11);
     c.textAlign = "right"; c.textBaseline = "middle";
@@ -197,7 +212,7 @@ function makeScatter(canvas, tip) {
       const value=d+(e-d)*i/4, y=yp(value);
       line(left,y,right,y); c.fillText(tick(value),left-6,y);
     }
-    c.strokeStyle="#87958c"; line(left,top,left,bottom); line(left,bottom,right,bottom);
+    c.strokeStyle="#8ea69e"; line(left,top,left,bottom); line(left,bottom,right,bottom);
     c.textAlign="center";
     const n = w<420 ? 3 : 4;
     for(let i=0;i<=n;i++) {
@@ -210,28 +225,30 @@ function makeScatter(canvas, tip) {
       const r = p.row;
       const active = mechanismCodes(r.mechanism).filter(code => !hidden.has(code));
       if (!active.length) continue;
-      const x = xp(p.x), y = yp(p.y), radius = 5.4;
-      if (active.length === 1) {
+      const x = xp(p.x), y = yp(p.y);
+      active.forEach((code, i) => {
+        const cx = x + (i - (active.length-1)/2)*11;
         c.beginPath();
-        c.arc(x, y, radius, 0, 2 * Math.PI);
-        c.fillStyle = typeName[active[0]][1];
+        if (code === "I") c.arc(cx,y,5.6,0,2*Math.PI);
+        if (code === "II") {
+          c.moveTo(cx,y-7);
+          c.lineTo(cx-7,y+5);
+          c.lineTo(cx+7,y+5);
+        }
+        if (code === "III") c.rect(cx-5,y-5,10,10);
+        if (code === "IV") {
+          c.moveTo(cx,y-7);
+          c.lineTo(cx+7,y);
+          c.lineTo(cx,y+7);
+          c.lineTo(cx-7,y);
+        }
+        c.closePath();
+        c.fillStyle = "#086856";
         c.fill();
-      } else {
-        const angle = 2 * Math.PI / active.length;
-        active.forEach((code, i) => {
-          const start = i * angle - Math.PI / 2;
-          c.beginPath();
-          c.moveTo(x, y);
-          c.arc(x, y, radius, start, start + angle);
-          c.closePath();
-          c.fillStyle = typeName[code][1];
-          c.fill();
-        });
-      }
-      c.beginPath();
-      c.arc(x, y, radius, 0, 2 * Math.PI);
-      c.strokeStyle = "#fff";
-      c.stroke();
+        c.strokeStyle = "#fff";
+        c.lineWidth = 1.2;
+        c.stroke();
+      });
       marks.push({x,y,text:r.name+" ("+r.mechanism+")\n"+METRIC[score][0]+": "+formatValue(r,score)+
         "\n"+METRIC[cost][0]+": "+formatValue(r,cost)});
     }
@@ -243,9 +260,10 @@ function makeScatter(canvas, tip) {
 }
 
 const SETUP_NOTES = {
-  "N6": "ZipSplat uses full capacity (r = 1), retaining one decoding token per input patch without clustering. This measured configuration is view-indexed.",
-  "A3": "The eight windows include four official ScanNet training scans and four validation scans. Depth Anything 3 uses DA3-LARGE-1.1. In the Fast3R run, camera decoding accounts for 52.893 s of the 53.018 s total.",
-  "P-NVS:native_erp": "CylinderSplat combines view-indexed and cylindrical-grid-indexed branches. Generation of its precomputed depth prior is timed separately. Split markers indicate a configuration with more than one mechanism.",
+  "G:calibrated": "Time excludes evaluator-side depth fusion. Separate measurements are in the benchmark records. Errors average distances below 20 mm in each direction.",
+  "N6": "ZipSplat uses full capacity (r = 1), retaining one decoding token per input patch without clustering. Six 252 × 252 inputs give 1,944 patches, each producing 32 Gaussians. The count before pruning is 62,208. Camera alignment, scoring resolution and frame selection differ from the published protocol.",
+  "A3": "Split F-scores average four official training scans and four validation scans. Individual checkpoint exposure is uncertain. Times include registration for DUSt3R, MASt3R and Pow3R. Depth Anything 3 uses DA3-LARGE-1.1. In the Fast3R run, camera decoding accounts for 52.893 s of the 53.018 s total.",
+  "P-NVS:native_erp": "CylinderSplat combines view-indexed and cylindrical-grid-indexed branches. The 0.236 s synthesis time excludes prior generation. Including UniK3D changes the estimated time to 0.340 s and the parameter count from 13.43 M to 372.26 M. PanSplat uses 0.285 s and 50.03 M. Paired symbols indicate a configuration with more than one mechanism.",
   "P-G": "Pose AUC is diagnostic for this fixed-motion setting. All ten pairs share zero relative rotation and the same 2 m translation. A constant baseline that returns the reference motion scores 100%. The geometry evaluation uses the reference baseline for scale alignment.",
 };
 
@@ -293,6 +311,13 @@ function resultsExplorer(data) {
     drawTable(animate); redraw(animate);
   }
   function drawTable(animate=false) {
+    const best = new Map();
+    for (const key of metrics) {
+      const values = current.map(row=>valueAt(row,key)).filter(v=>v!==null);
+      if (values.length < 2 || ["system_params","offline_prior_params","gaussian_count"].includes(key)) continue;
+      const optimum = METRIC[key][3] ? Math.max(...values) : Math.min(...values);
+      best.set(key,optimum.toFixed(METRIC[key][2]));
+    }
     const header=el("tr"), spec=[["name","Method"],...metrics.map(k=>[k,METRIC[k][0]])];
     for (const [key,title] of spec) {
       const th=el("th"); th.scope="col";
@@ -311,8 +336,12 @@ function resultsExplorer(data) {
     const body=$("result-rows");
     body.replaceChildren(...ordered.map(r=>{
       const row=el("tr");
+      row.dataset.reference = r.reference_number;
       cell(row, r.name).append(citeLink(r.reference_number), mechanismTags(r.mechanism));
-      metrics.forEach(k=>cell(row,formatValue(r,k),"numerical"));
+      metrics.forEach(k=>{
+        const value=formatValue(r,k);
+        cell(row,value,best.get(k)===value ? "numerical best-value" : "numerical");
+      });
       return row;
     }));
     if(animate) fade(body);
@@ -334,12 +363,23 @@ function resultsExplorer(data) {
     document.body.append(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
+  document.addEventListener("timeline-result", ({detail}) => {
+    if (!data.some(r=>r.dataset===detail.dataset && r.group===detail.group && r.reference_number===detail.ref)) return;
+    chooseDataset(detail.dataset);
+    setup.value=detail.group;
+    chooseSetup(false);
+    const row=$("result-rows").querySelector('[data-reference="'+detail.ref+'"]');
+    row.classList.add("tl-selected");
+    row.tabIndex=-1;
+    row.focus({preventScroll:true});
+    row.scrollIntoView({block:"center",inline:"start"});
+  });
   const chosen = new URLSearchParams(location.search).get("benchmark");
   chooseDataset(Object.hasOwn(FIRST_GROUP, chosen) ? chosen : "DTU");
 }
 
 function motion() {
-  if (!("IntersectionObserver" in window)) return;
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cards = document.querySelectorAll(".section-intro,.mechanism-card,.download-grid article");
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -364,10 +404,10 @@ $("copy-bibtex").addEventListener("click",async()=>{
 motion();
 
 async function start() {
-  const response=await fetch("./data/survey.json");
+  const response=await fetch("./data/survey.json?v=csur1");
   if(!response.ok) throw new Error("Could not load site data");
   const data=await response.json();
-  for(const id of ["methods","datasets","settings"]) $("count-"+id).textContent=data.counts[id];
+  for(const id of ["methods","datasets","settings","evaluations"]) $("count-"+id).textContent=data.counts[id].toLocaleString("en-US");
   methodsIndex(data.methods);
   datasetIndex(data.datasets);
   resultsExplorer(data.results);

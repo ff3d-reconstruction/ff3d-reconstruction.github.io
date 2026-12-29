@@ -3,16 +3,16 @@ const chapter = document.getElementById("reference-chapter");
 const count = document.getElementById("reference-count");
 const normalize = text => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 const entries = [...document.querySelectorAll(".reference-entry")].map(node => ({
-  node, text: normalize(node.textContent), number: node.id.slice(4),
+  node, text: normalize((node.dataset.method || "") + " " + node.textContent), numbers: node.dataset.cites.toLowerCase().split(" "),
   chapters: node.dataset.chapters.split(" "),
 }));
 
 function filter() {
   const search = normalize(query.value.trim());
-  const numeric = search.match(/^\[?(\d{1,3})\]?$/);
+  const numeric = search.match(/^\[?([ms]?\d{1,3})\]?$/);
   let visible = 0;
   for (const entry of entries) {
-    const matchesQuery = numeric ? entry.number === numeric[1] : entry.text.includes(search);
+    const matchesQuery = numeric ? entry.numbers.some(n => n === numeric[1] || n.slice(1) === numeric[1]) : entry.text.includes(search);
     entry.node.hidden = !(matchesQuery && (!chapter.value || entry.chapters.includes(chapter.value)));
     if (!entry.node.hidden) visible++;
   }

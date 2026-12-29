@@ -29,7 +29,8 @@ METRIC_KEYS = (
     "psnr_db", "ws_psnr_db", "ssim", "lpips", "gaussian_count",
     "depth_baseline_absrel", "depth_baseline_mae_m", "fusion_accuracy_m",
     "fusion_completeness_m", "fusion_fscore_05m", "median_total",
-    "max_peak_allocated_gib", "system_params", "median_depth_prior_generation_s",
+    "max_peak_allocated_gib", "system_params", "median_depth_prior_generation_s", "fscore_train_05m", "fscore_val_05m",
+    "estimated_with_prior_s", "offline_prior_params",
 )
 SOURCE_LABELS = {
     "G": "DTU",
@@ -124,6 +125,8 @@ def measured_method_metadata(tex):
         pattern = (r"\\LitMethod(?P<pair>Pair)?\{(?P<first>\w+)\}"
                    r"(?:\{(?P<second>\w+)\})?\{(?P<name>.+?)\}"
                    r"~?\\cite\{(?P<reference>[^{}]+)\}")
+        for suffix in (r"$^{\dagger}$", r"\ReviewCell{$^{\dagger}$}"):
+            first = first.removesuffix(suffix)
         entry = re.fullmatch(pattern, first)
         if entry is None or bool(entry["pair"]) != bool(entry["second"]):
             raise ValueError(f"Cannot read measured method: {first}")
@@ -175,7 +178,7 @@ def methods_and_results(root, tex, bib, numbers):
             "reference_number": index["reference_number"],
         }
         for key in METRIC_KEYS:
-            value = row[key].strip()
+            value = row.get(key, "").strip()
             if value:
                 result[key] = float(value)
         results.append(result)
@@ -219,6 +222,9 @@ def main(root, dist):
                           (entry / "references.bib").read_text(encoding="utf-8-sig"), re.M | re.S))
     numbers = citation_numbers(entry / "build/main.aux")
     methods, results = methods_and_results(root, tex, bib, numbers)
+    from export_records import export_records, package, summarize
+    records = export_records(root, dist)
+    summarize(root / STUDY, results, records)
     library = datasets(tex, bib, numbers)
     snapshot = dict(
         methods=methods, datasets=library, results=results,
@@ -231,6 +237,7 @@ def main(root, dist):
     export_csv(data / "inputs.csv", inputs, ["setting","method","sample","source_frames","target_frames","reference_baseline_m"])
     csv_fields = ["name", "domain", "scale", "observations", "reference", "paper"]
     export_csv(data / "datasets.csv", library, csv_fields)
+    package(dist)
     print(f"{len(methods)} methods, {len(library)} datasets, {len(results)} configurations, {len(inputs)} input records")
 
 

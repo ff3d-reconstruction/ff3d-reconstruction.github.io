@@ -16,7 +16,7 @@ SUMMARIES = {
     "2.2": "Explains how image features are extracted and combined across views.",
     "2.3": "Describes how features produce scene geometry and renderable representations.",
     "2.4": "Explains how partial reconstructions are aligned and fused into a scene.",
-    "3": "Covers models whose predictions correspond to elements of the input views, such as pixels or patches.",
+    "3": "Covers predictions indexed by pixels, patches, or continuous image locations in an input or target view.",
     "3.1": "Defines view-indexed predictions and the main ways to organize their outputs.",
     "3.2": "Describes the observations and geometric priors used by view-indexed models.",
     "3.3": "Explains how models associate observations across views and fuse the resulting features.",
@@ -137,13 +137,25 @@ def guide(records):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A chapter-by-chapter guide to the Feed-Forward 3D Scene Reconstruction survey.">
   <title>Chapter Guide · Feed-Forward 3D Survey</title>
+  <link rel="preload" href="media/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="index.html">Feed-Forward 3D <span class="wordmark-kind">Survey</span></a>
-      <nav aria-label="Main navigation"><a href="index.html#overview">Overview</a><a href="index.html#methods">Methods</a><a href="index.html#results">Results</a></nav>
+      <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span>Feed-Forward 3D <span class="wordmark-kind">Survey</span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu<span aria-hidden="true"></span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="index.html#overview">Taxonomy</a>
+        <a href="index.html#timeline">Timeline</a>
+        <a aria-current="page" href="#top">Chapters</a>
+        <a href="index.html#methods">Methods</a>
+        <a href="index.html#datasets">Datasets</a>
+        <a href="index.html#results">Results</a>
+        <a href="index.html#reproduce">Downloads</a>
+        <a href="references.html">References</a>
+      </nav>
     </div>
   </header>
   <main class="wrap guide chapter-guide">
