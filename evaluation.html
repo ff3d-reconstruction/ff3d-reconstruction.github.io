@@ -86,11 +86,19 @@
     </div>
     <p>In the FreeSplat comparison, mean nearest-camera distance fell from 13.8 to 3.7 cm and the corresponding mean optical-axis angle from 8.35° to 1.47°. The sampling change affected both the number and proximity of the input views.</p>
     <h2>Hardware and timing boundaries</h2>
-    <p>Experiments used Ubuntu 26.04, an Intel Core Ultra 7 265, a GeForce RTX 4090 and 128 GB of RAM. The 3,075 primary trials give three measurements per sample. Take the median total time and the maximum peak GPU allocation for each sample, then average these values across samples.</p>
+    <p>Experiments used Ubuntu 26.04, an Intel Core Ultra 7 265, a GeForce RTX 4090 and 128 GB of RAM. The 3,075 primary trials give three measurements per sample. Take the median measured pipeline time and the maximum peak GPU allocation for each sample, then average these values across samples.</p>
     <ul>
       <li>Registration is included for DUSt3R, MASt3R and Pow3R. MASt3R has 24 additional stage-timing runs, excluded from the primary totals. Fast3R camera decoding takes 52.893 s of its 53.018 s total.</li>
       <li>Stage records cover 21 configurations. Combined calls and overlapping stages are identified in the data. The separately measured depth fusion for 17 DTU configurations is excluded from the table times.</li>
-      <li>CylinderSplat synthesis takes 0.236 s using a precomputed UniK3D prior. The prior adds 358.83 million parameters and 0.103 s. Adding unrounded means yields an estimated 0.340 s per sequence.</li>
+      <li>CylinderSplat synthesis takes 0.236 s using a precomputed UniK3D prior. The prior adds 358.83 million parameters and 0.103 s. Adding unrounded means yields an estimated 0.340 s per sequence. Including UniK3D raises the count from 13.43 M to 372.26 M parameters. PanSplat takes 0.285 s and uses 50.03 M parameters, reversing the comparison on both measures.</li>
+    </ul>
+    <h2>Interpreting the comparisons</h2>
+    <p>The 1,025 records reuse 53 evaluation samples across configurations. Paired scores describe configurations, which can differ in architecture, training, and use of priors.</p>
+    <ul>
+      <li>DTU uses structured-light reference scans. With the 20 mm cutoff, the 18 calibrated methods retain 81.02–100.00% of distances from reconstruction to reference and 85.19–98.42% in reverse. A small mean error can coexist with missing surfaces.</li>
+      <li>ReSplat exceeds MVSplat in two-view PSNR on 19 of the 20 RealEstate10K clips, with a mean gain of 5.30 dB. The paired comparison uses the first and last of the six input frames and the same eight targets.</li>
+      <li>Four ScanNet windows come from training and four from validation. No official test scenes are included. Overlap with model training data is uncertain.</li>
+      <li>For ZipSplat and PanoGRF, differences from published results remain unresolved. See <a href="chapters.html#section-S4">Supplementary Section S4</a> for the relevant protocols.</li>
     </ul>
     <h2>Reading the files</h2>
     <ul>

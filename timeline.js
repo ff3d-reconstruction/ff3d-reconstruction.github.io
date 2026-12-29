@@ -59,7 +59,7 @@
   function details(r) {
     dialog.dataset.t=r.type;
     $("#tl-title").textContent=r.name;
-    $("#tl-meta").textContent=r.venue+" "+r.year+" · Reference ["+r.ref+"]";
+    $("#tl-meta").textContent=[r.venue,r.year].filter(Boolean).join(" ")+" · Reference ["+window.citationLabels[r.ref]+"]";
     $("#tl-mechanism").textContent=types[r.type]+" prediction · "+units[r.type]+(r.note?" · "+r.note:"");
     $(".tl-citation h4").textContent=r.title;
     $(".tl-citation p").textContent=r.authors;
@@ -92,19 +92,19 @@
   const entries=rows.map(r=>{
     const btn=locate(node("button","tl-method",""),r.x,r.y);
     btn.dataset.t=r.type;
-    btn.setAttribute("aria-label",r.name+", "+r.venue+" "+r.year+", "+types[r.type]+(r.note?", "+r.note:""));
+    btn.setAttribute("aria-label",r.name+", "+[r.venue,r.year].filter(Boolean).join(" ")+", "+types[r.type]+(r.note?", "+r.note:""));
     btn.setAttribute("aria-haspopup","dialog");
     btn.title=r.title;
     btn.dataset.ref=r.ref;
     if (r.featured) btn.classList.add("tl-highlight");
     const name=node("strong","",r.name);
     if(r.name==="Generative Densification") name.className="tl-double";
-    btn.append(name,node("small","",r.venue+" "+r.year));
+    btn.append(name,node("small","",[r.venue,r.year].filter(Boolean).join(" ")));
     if (r.note) btn.append(node("small","tl-note",r.note));
     btn.append(node("span","tl-list-type",types[r.type]));
     btn.onclick=()=>details(r);
     plot.append(btn);
-    return {r,btn,key:normal([r.name,r.title,r.authors,r.venue,r.year,r.measured,r.note,r.ref].join(" "))};
+    return {r,btn,key:normal([r.name,r.title,r.authors,r.venue,r.year,r.measured,r.note,window.citationLabels[r.ref]].join(" "))};
   });
   function update() {
     const term=normal(query.value);

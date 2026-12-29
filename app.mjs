@@ -46,9 +46,10 @@ const mechanismTags = (value) => {
   return group;
 };
 const citeLink = (number) => {
-  const node = el("a", "[" + number + "]", "cite-marker");
+  const label = window.citationLabels[number];
+  const node = el("a", "[" + label + "]", "cite-marker");
   node.href = "references.html#ref-" + number;
-  node.setAttribute("aria-label", "Reference " + number);
+  node.setAttribute("aria-label", "Reference " + label);
   return node;
 };
 
@@ -148,8 +149,8 @@ const METRIC = {
   fusion_fscore_05m:["Fused F-score@5 cm (%)",100,1,true],
   fusion_accuracy_m:["Fused accuracy (m)",1,3], fusion_completeness_m:["Fused completeness (m)",1,3],
   depth_baseline_absrel:["Depth AbsRel",1,3], depth_baseline_mae_m:["Depth MAE (m)",1,3],
-  median_total:["Total time (s)",1,3], max_peak_allocated_gib:["Peak GPU memory (GiB)",1,2],
-  system_params:["System parameters (M)",1e-6,2], gaussian_count:["Gaussians (K)",1e-3,1],
+  median_total:["Measured pipeline time (s)",1,3], max_peak_allocated_gib:["Peak GPU memory (GiB)",1,2],
+  system_params:["Reported parameters (M)",1e-6,2], gaussian_count:["Gaussians (K)",1e-3,1],
   median_depth_prior_generation_s:["Depth prior time (s)",1,3],
   estimated_with_prior_s:["Est. with prior (s)",1,3],
   offline_prior_params:["Prior parameters (M)",1e-6,2],
@@ -260,9 +261,9 @@ function makeScatter(canvas, tip) {
 
 const SETUP_NOTES = {
   "G:calibrated": "Time excludes evaluator-side depth fusion. Separate measurements are in the benchmark records. Errors average distances below 20 mm in each direction.",
-  "N6": "ZipSplat uses full capacity (r = 1), retaining one decoding token per input patch without clustering. This measured configuration is view-indexed.",
+  "N6": "ZipSplat uses full capacity (r = 1), retaining one decoding token per input patch without clustering. Six 252 × 252 inputs give 1,944 patches, each producing 32 Gaussians. The count before pruning is 62,208. Camera alignment, scoring resolution and frame selection differ from the published protocol.",
   "A3": "Split F-scores average four official training scans and four validation scans. Individual checkpoint exposure is uncertain. Times include registration for DUSt3R, MASt3R and Pow3R. Depth Anything 3 uses DA3-LARGE-1.1. In the Fast3R run, camera decoding accounts for 52.893 s of the 53.018 s total.",
-  "P-NVS:native_erp": "CylinderSplat combines view-indexed and cylindrical-grid-indexed branches. The 0.236 s synthesis time excludes prior generation. Adding the separately measured prior gives an estimated 0.340 s per sequence. Paired symbols indicate a configuration with more than one mechanism.",
+  "P-NVS:native_erp": "CylinderSplat combines view-indexed and cylindrical-grid-indexed branches. The 0.236 s synthesis time excludes prior generation. Including UniK3D changes the estimated time to 0.340 s and the parameter count from 13.43 M to 372.26 M. PanSplat uses 0.285 s and 50.03 M. Paired symbols indicate a configuration with more than one mechanism.",
   "P-G": "Pose AUC is diagnostic for this fixed-motion setting. All ten pairs share zero relative rotation and the same 2 m translation. A constant baseline that returns the reference motion scores 100%. The geometry evaluation uses the reference baseline for scale alignment.",
 };
 
@@ -403,7 +404,7 @@ $("copy-bibtex").addEventListener("click",async()=>{
 motion();
 
 async function start() {
-  const response=await fetch("./data/survey.json");
+  const response=await fetch("./data/survey.json?v=csur1");
   if(!response.ok) throw new Error("Could not load site data");
   const data=await response.json();
   for(const id of ["methods","datasets","settings","evaluations"]) $("count-"+id).textContent=data.counts[id].toLocaleString("en-US");
