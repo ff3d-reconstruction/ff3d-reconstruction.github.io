@@ -1,6 +1,6 @@
 # Benchmark records for Feed-Forward 3D Scene Reconstruction: A Survey
 
-These are the measured configurations in Section 5.5. The files support numerical checks of Tables 11–14 and the paired comparisons. They contain scores and derived measurements. Running the original models separately requires the datasets, model weights, model implementations and the corresponding inference adapters.
+These are the measured configurations in Section 5.5. The files support numerical checks of supplementary Tables S7–S10 and the paired comparisons in main Table 5. They contain scores and derived measurements. Running the original models separately requires the datasets, model weights, model implementations and the corresponding inference adapters.
 
 ## Verify the published numbers
 

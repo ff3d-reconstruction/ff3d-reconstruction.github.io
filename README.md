@@ -16,7 +16,7 @@ with no build step.
 
 ## Updating the companion
 
-The timeline contains 97 methods. The benchmark covers 63 methods, 77 configurations and 53 evaluation samples reused across configurations. The reference page combines 132 main and 270 supplemental references, with 88 works in both.
+The timeline contains 97 methods. The benchmark covers 63 methods, 77 configurations and 53 evaluation samples reused across configurations. The reference page combines 134 main and 267 supplemental references, with 87 works in both.
 
 After compiling the English main article and supplement, run the following from the project root using Python with pylatexenc installed.
 

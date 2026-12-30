@@ -62,7 +62,7 @@ for k in order:
  link=f' <a class="text-link" target="_blank" rel="noopener noreferrer" href="{esc(m["url"])}">Source record</a>' if m['url'] else ''
  cards.append(f'<li id="ref-{n}" data-cites="{tag}" class="reference-entry" data-chapters="{where}" tabindex="-1"><span class="reference-id">'+ '<br>'.join(labels[k])+f'</span><div><h2>{esc(m["title"])}</h2><p>{esc(m["authors"])}</p><p>{esc(m["venue"])} · {m["year"]}{link}</p></div></li>')
 s=read('references.html')
-s=re.sub(r'(<h1>References</h1>).*?(<div class="controls reference-controls">)',rf'\1<p>{len(order)} distinct works. M refers to the main article ({len(main)} references) and S to the supplement ({len(sup)} references). For example, M12 and S12 correspond to reference 12 in their respective PDFs. Shared works show both numbers.</p>\2',s,flags=re.S)
+s=re.sub(r'(<h1>References</h1>).*?(<div class="controls reference-controls">)',rf'\1<p>{len(order)} distinct works. M refers to the main article ({len(main)} references) and S to the supplement ({len(sup)} references). For example, M25 and S25 correspond to reference 25 in their respective PDFs. Shared works show both numbers.</p>\2',s,flags=re.S)
 s=re.sub(r'(<select id="reference-chapter">).*?</select>',r'\1<option value="">All chapters</option>'+''.join(f'<option value="{c}">§{c} {esc(t)}</option>' for c,t in chapters.items())+'</select>',s)
 s=re.sub(r'(<ol class="reference-list">).*?</ol>',lambda m:m[1]+'\n'+'\n'.join(cards)+'\n</ol>',s,flags=re.S)
 s=re.sub(r'>\d+ references</p>',f'>{len(order)} references</p>',s)
@@ -104,4 +104,31 @@ save('data/citations.js','window.citationLabels = '+json.dumps({ids[k]:' / '.joi
 for src,dest in [('prediction_timeline','prediction-timeline'),('figure7_tradeoffs','tradeoffs')]:
  shutil.copyfile(paper/f'figures/{src}.pdf',dist/f'media/{dest}.pdf')
 print(len(main),len(sup),len(order),len(rows),labels['pan2026loopmap'],chapters)
+
+
+# Derive the table guide from the same LaTeX labels used in the PDFs.
+targets={'survey-perspectives':'1','notation':'2','prediction-units':'2-3','boundary-cases':'4-5','paired':'5-5','unit-cost':'5-5-5','application-demands':'6-1'}
+tables={}
+for job in ('main','supplement'):
+ aux_text=(paper/'build'/f'{job}.aux').read_text(encoding='utf8')
+ for k,n,page,title in re.findall(r'^\\newlabel\{tab:([^}]+)\}\{\{([^}]+)\}\{(\d+)\}\{(.*?)\}\{table[.]',aux_text,re.M):
+  tables[k]=(n,page,clean(title))
+assert len(tables)==18
+s=read('chapters.html')
+s=re.sub(r'<p class="paper-table".*?</p>','',s)
+by_chapter=defaultdict(list)
+for k,(n,page,title) in tables.items():
+ group=targets.get(k,'S6' if k=='published-ablations' else 'S4')
+ by_chapter[group].append(f'<p class="paper-table" id="table-{n}"><strong>Table {n}</strong> &middot; {esc(title.split(". ")[0].rstrip("."))} <small>({ "Supplement" if n.startswith("S") else "Main article" }, p. {page})</small></p>')
+for group,lines in by_chapter.items():
+ pattern=r'(<section id="section-'+group+r'".*?</p>)'
+ s,num=re.subn(pattern,lambda m:m[1]+''.join(lines),s,count=1,flags=re.S)
+ assert num==1,group
+s=re.sub(r'Published decoder ablations are summarized in supplementary Table S\d+\.',f'Published decoder ablations are summarized in supplementary Table {tables["published-ablations"][0]}.',s)
+s=re.sub(r'Explains the selection of examples for Figure 2\..*?</p>',f'Explains how the examples in Figure 2 were selected and applies the perspectives in main Table {tables["survey-perspectives"][0]} to four Gaussian decoders. The original studies report separate ablations for UniSplat, VolSplat and ZipSplat.</p>',s)
+save('chapters.html',s)
+for entry in [*data['methods'],*data['results'],*data['datasets']]:
+ nums=entry.get('reference_numbers') or [entry['reference_number']]
+ entry['citations']=[dict(main=main.get(k),supplement=sup.get(k)) for i in nums for k in [next(k for k,v in ids.items() if v==i)]]
+save('data/survey.json',json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
 
