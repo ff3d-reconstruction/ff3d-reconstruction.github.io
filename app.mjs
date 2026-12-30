@@ -404,7 +404,7 @@ $("copy-bibtex").addEventListener("click",async()=>{
 motion();
 
 async function start() {
-  const response=await fetch("./data/survey.json?v=csur1");
+  const response=await fetch("./data/survey.json?v=csur2");
   if(!response.ok) throw new Error("Could not load site data");
   const data=await response.json();
   for(const id of ["methods","datasets","settings","evaluations"]) $("count-"+id).textContent=data.counts[id].toLocaleString("en-US");
